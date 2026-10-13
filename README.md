@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/badge/GitHub-3yearsZhuang-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
   </a>
   <a href="mailto:rosemary3years@outlook.com">
-    <img src="https://img.shields.io/badge/Email-WenyuanZhuang%40outlook.com-0078D4?style=flat-square&logo=maildotru&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-rosemary3years%40outlook.com-0078D4?style=flat-square&logo=maildotru&logoColor=white" alt="Email" />
   </a>
   <a href="https://space.bilibili.com/你的UID">
     <img src="https://img.shields.io/badge/Bilibili-主页-FB7299?style=flat-square&logo=bilibili&logoColor=white" alt="Bilibili" />
