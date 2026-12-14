@@ -1,6 +1,6 @@
 # 主页素材
 
-README.md 通过 picture 和 prefers-color-scheme 选择横幅与项目卡片。浅色使用 day.png，深色使用 night.png。默认回退到浅色。
+README.md 通过 picture 和 prefers-color-scheme 选择横幅与项目卡片。浅色使用 day.png，深色使用 night-sky.png。默认回退到浅色。
 
 .github/workflows/headers.yml 每小时从 assets/headers 按 day 和 night 前缀分别随机抽取一张 PNG，更新 profile-banners 分支。随机结果可能与上轮相同。
 
