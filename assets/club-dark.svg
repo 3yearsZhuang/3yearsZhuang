@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="410" height="136" viewBox="0 0 410 136">
 <defs><linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#262139"/><stop offset="1" stop-color="#3b2c48"/></linearGradient></defs>
-<rect width="410" height="136" rx="18" fill="url(#sky)"/>
+<clipPath id="card"><rect width="410" height="136" rx="17.73"/></clipPath>
+<g clip-path="url(#card)">
+<rect width="410" height="136" fill="url(#sky)"/>
 <path d="M0 114 Q110 152 244 112 T410 93 V117 Q410 136 392 136H18Q0 136 0 114" fill="#edc8ff" opacity=".06"/>
 <svg x="21" y="20" width="54" height="54" viewBox="0 0 100 100"><rect width="100" height="100" rx="21" fill="#514260"/><g fill="none" stroke="#f6edf9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="23" width="66" height="54" rx="8"/><path d="M18 39h64M29 31h1m9 0h1"/><path d="M39 50l-8 8 8 8m22-16 8 8-8 8M53 49l-6 18" stroke="#ffbfd6"/></g></svg>
 <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
@@ -8,4 +10,4 @@
 <text x="89" y="65" font-size="14" fill="#edc8ff">Next.js   /   FastAPI   /   PostgreSQL</text>
 <text x="23" y="108" font-size="16" fill="#e5dcef">希望之峰学院计算机协会的线上门面。</text></g>
 <path d="M365 44l15-15m-14 0h14v14" fill="none" stroke="#edc8ff" stroke-width="2" stroke-linecap="round"/>
-</svg>
+</g></svg>

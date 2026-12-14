@@ -21,6 +21,7 @@ jobs:
             local theme=$1 file target=${2:-$1}
             file=$(shuf -n 1 -e assets/headers/"$theme"*.png)
             printf '100644 blob %s\t%s.png\n' "$(git rev-parse "HEAD:$file")" "$target"
+            printf '100644 blob %s\t%s.png\n' "$(git rev-parse "HEAD:assets/headers/mobile/${file##*/}")" "${target}-mobile"
           }
           tree=$({ select_image day; select_image night night-sky; } | git mktree)
           if [ "$tree" = "$(git rev-parse "$old^{tree}")" ]; then exit 0; fi
