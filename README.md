@@ -7,7 +7,7 @@
 
 哪怕是造轮子也好，做点自己喜欢的东西～
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dusk.png"><img src="./assets/dawn.png" width="100%" alt="3yearsZhuang · 向着星辰与深渊"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/3yearsZhuang/3yearsZhuang/profile-banners/night.png"><img src="https://raw.githubusercontent.com/3yearsZhuang/3yearsZhuang/profile-banners/day.png" width="100%" alt="3yearsZhuang · 星海与鲸"></picture>
 
 ### ✦ 猫猫今天在哪儿？
 

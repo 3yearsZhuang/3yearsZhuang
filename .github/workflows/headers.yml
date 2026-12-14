@@ -1,0 +1,30 @@
+name: Rotate profile banners
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: rotate-profile-banners
+jobs:
+  rotate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select one banner per theme
+        run: |
+          set -eu
+          git fetch origin refs/heads/profile-banners
+          old=$(git rev-parse FETCH_HEAD)
+          select_image() {
+            local theme=$1 file
+            file=$(shuf -n 1 -e assets/headers/"$theme"*.png)
+            printf '100644 blob %s\t%s.png\n' "$(git rev-parse "HEAD:$file")" "$theme"
+          }
+          tree=$({ select_image day; select_image night; } | git mktree)
+          if [ "$tree" = "$(git rev-parse "$old^{tree}")" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          next=$(git commit-tree "$tree" -p "$old" -m 'Rotate profile banners')
+          git push origin "$next:refs/heads/profile-banners"
