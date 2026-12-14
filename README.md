@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dusk.png"><img src="./assets/dawn.png" width="100%" alt="3yearsZhuang · 向着星辰与深渊"></picture>
 
-### 你好呀，这里是庄某三岁 o(〃'▽'〃)o
+### ✦ 你好呀，这里是庄某三岁 o(〃'▽'〃)o
 
 平时主要写 **TypeScript**，我最喜欢 TS 了！！（哦，当然不是那个 TS）<br>
 前端、后端、桌面端都写，属于是「全干工程师」了～
