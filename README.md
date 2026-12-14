@@ -1,170 +1,35 @@
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg"><img src="./assets/typing.svg" width="100%" alt="向着星辰与深渊…… · 3yearsZhuang の GitHub"></picture>
 
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=42&pause=1200&color=6B5B95&center=true&vCenter=true&width=760&height=90&lines=%E5%90%91%E7%9D%80%E6%98%9F%E8%BE%B0%E4%B8%8E%E6%B7%B1%E6%B8%8A%E2%80%A6%E2%80%A6;3yearsZhuang+%E3%81%AE+GitHub;TypeScript+%C2%B7+Rust+%C2%B7+C%23+%C2%B7+Local-first" alt="Typing SVG" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dusk.png"><img src="./assets/dawn.png" width="100%" alt="3yearsZhuang · 向着星辰与深渊"></picture>
 
-</div>
+### 你好呀，这里是庄某三岁 o(〃'▽'〃)o
 
-<h1 align="center">3yearsZhuang</h1>
+平时主要写 **TypeScript**，我最喜欢 TS 了！！（哦，当然不是那个 TS）<br>
+前端、后端、桌面端都写，属于是「全干工程师」了～
 
-<p align="center">
-  <b>向着星辰与深渊!</b><br>
-  <sub>做点自己也会用的东西</sub>
-</p>
+哪怕是造轮子也好，做点自己喜欢的东西～
 
-<p align="center">
-  <a href="https://github.com/3yearsZhuang">
-    <img src="https://img.shields.io/badge/GitHub-3yearsZhuang-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="mailto:rosemary3years@outlook.com">
-    <img src="https://img.shields.io/badge/Email-rosemary3years%40outlook.com-0078D4?style=flat-square&logo=maildotru&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://space.bilibili.com/你的UID">
-    <img src="https://img.shields.io/badge/Bilibili-主页-FB7299?style=flat-square&logo=bilibili&logoColor=white" alt="Bilibili" />
-  </a>
-</p>
+### ✦ 猫猫今天在哪儿？
 
----
-
-## 关于
-
-&nbsp;&nbsp;&nbsp;你好，这里是 **3yearsZhuang**。主要写 TypeScript （我最喜欢TS了!!哦当然不是那个TS）
-全栈都做，属于「全干工程师」的那种～。
-
-&nbsp;&nbsp;&nbsp;喜欢做**自己每天都会用**的东西：
-比如说一个完全属于你的“小爱”同学、
-或者让项目环境配置不再浪费时间的终端应用。
-
-&nbsp;&nbsp;&nbsp;相信「数据自持」——你的数据应该待在你自己机器上。所以我的项目大多本地优先
-（local-first），不依赖云端也能跑起来。
-
-&nbsp;&nbsp;&nbsp;平时会逛 GitHub 看有意思的项目，偶尔提点小改动；
-处理消息和邮件的时间得看天意。
-
----
-
-## 精选项目
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🌌 <a href="https://github.com/3yearsZhuang/Aervox-harness">Aervox ｜ 思隅</a></h3>
-      <p><i>属于你的贾维斯，或者属于你的爱弥斯。</i></p>
-      <p>隐入桌面、全域感知、自我进化、数据绝对自持的智能生活与伴学系统。<br>
-      TypeScript 全栈 monorepo：Fastify API + 独立 Worker + Electron 桌面端 / Vue 3 Web 端 / Capacitor 移动端共享同一套契约，SQLite (WAL) 作为本地单用户真源。</p>
-      <p>
-        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TS" />
-        <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify" />
-        <img src="https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron" />
-        <img src="https://img.shields.io/badge/Vue_3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue" />
-        <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🪄 <a href="https://github.com/3yearsZhuang/WitchDrawer">WitchDrawer</a></h3>
-      <p><i>轻量级 Windows 桌面文件收纳工具。</i></p>
-      <p>基于原生 WPF 构建，把常用文件拖进桌面小收纳格里，兼顾桌面美化与日常整理。原生三层结构（App / Core / Native），有完整测试与安装包流水线。</p>
-      <p>
-        <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white" alt="C#" />
-        <img src="https://img.shields.io/badge/.NET_10-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET" />
-        <img src="https://img.shields.io/badge/WPF-0078D4?style=flat-square&logo=windows&logoColor=white" alt="WPF" />
-        <img src="https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🧭 <a href="https://github.com/3yearsZhuang/Z.Env">Z.Env</a></h3>
-      <p><i>把环境变量这件事，做得顺手一点。</i></p>
-      <p>基于 Tauri 的跨平台环境变量管理应用，Rust 后端 + React 前端。内置 CodeMirror 编辑器与多语言语法高亮，支持自动更新、开机自启与文件系统原生交互。</p>
-      <p>
-        <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-        <img src="https://img.shields.io/badge/Tauri-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri" />
-        <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-        <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🏫 <a href="https://github.com/3yearsZhuang/CS-Web-Project">希望之峰学院计算机协会官网</a></h3>
-      <p><i>给社团做一个像样的门面。</i></p>
-      <p>协会官网，负责整体前端实现与页面结构设计。另外还有 <a href="https://github.com/3yearsZhuang/CS-Web-Frontend">CS-Web-Frontend</a> 作为前端侧工程实践。</p>
-      <p>
-        <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML" />
-        <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS" />
-        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TS" />
-      </p>
-    </td>
-  </tr>
-</table>
-
----
-
-## 技术栈
-
-<table>
-  <tr>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="38" height="38" alt="TypeScript"/><br>
-      <sub>TypeScript</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" width="38" height="38" alt="Rust"/><br>
-      <sub>Rust</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" width="38" height="38" alt="C#"/><br>
-      <sub>C#</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" width="38" height="38" alt=".NET"/><br>
-      <sub>.NET</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="38" height="38" alt="Python"/><br>
-      <sub>Python</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="38" height="38" alt="Node.js"/><br>
-      <sub>Node.js</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="38" height="38" alt="React"/><br>
-      <sub>React</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" width="38" height="38" alt="Vue"/><br>
-      <sub>Vue</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tauri/tauri-original.svg" width="38" height="38" alt="Tauri"/><br>
-      <sub>Tauri</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg" width="38" height="38" alt="Electron"/><br>
-      <sub>Electron</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" width="38" height="38" alt="Next.js"/><br>
-      <sub>Next.js</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" width="38" height="38" alt="SQLite"/><br>
-      <sub>SQLite</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="38" height="38" alt="Docker"/><br>
-      <sub>Docker</sub>
-    </td>
-    <td align="center" width="110">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="38" height="38" alt="Git"/><br>
-      <sub>Git</sub>
-    </td>
-  </tr>
-</table>
-
----
+有消息的时候，它从思隅的右下角探头。没消息的时候，大概又趴在 Z.Env 的终端上睡着了。
 
 <p align="center">
-  <sub>来陪我聊聊天吧！提issue，pr或者发邮件都是大欢迎～ ✧(≖ ◡ ≖✿)</sub>
+<a href="https://github.com/3yearsZhuang/Aervox-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/aervox-dark.svg"><img src="./assets/aervox.svg" width="370" alt="Aervox · 思隅 · 陪你聊天、整理日记，记住你在意的小事。"></picture></a>
+<a href="https://github.com/3yearsZhuang/Z.Env"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zenv-dark.svg"><img src="./assets/zenv.svg" width="370" alt="Z.Env · 选个项目，看看本机还缺哪些开发工具。"></picture></a>
+<a href="https://github.com/3yearsZhuang/dev-AscendC-3yearsZ"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ascend-dark.svg"><img src="./assets/ascend.svg" width="370" alt="Ascend C 赛事技能集 · 从算子设计到调优，把评测得分和源码对上。"></picture></a>
+<a href="https://github.com/3yearsZhuang/CS-Web-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/club-dark.svg"><img src="./assets/club.svg" width="370" alt="计算机协会官网 · 希望之峰学院计算机协会的线上门面。"></picture></a>
 </p>
+
+### ✦ Tech Stack
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-languages-dark.svg"><img src="./assets/stack-languages.svg" width="370" alt="Languages · TypeScript、Rust、Python、C++"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-apps-dark.svg"><img src="./assets/stack-apps.svg" width="370" alt="Web &amp; Apps · Vue、React、Tauri、Electron"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-backend-dark.svg"><img src="./assets/stack-backend.svg" width="370" alt="Backend &amp; Data · Node.js、FastAPI、Postgres、SQLite"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-tools-dark.svg"><img src="./assets/stack-tools.svg" width="370" alt="Tooling · Git、Docker、Vite、Playwright"></picture>
+</p>
+
+---
+
+<p align="center">欢迎来找我聊天，也欢迎提 Issue 和 PR！✧(≖ ◡ ≖✿)<br>
+<a href="mailto:rosemary3years@outlook.com">rosemary3years@outlook.com</a></p>
