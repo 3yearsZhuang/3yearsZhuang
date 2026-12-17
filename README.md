@@ -18,8 +18,6 @@
 <p align="center">
 <a href="https://github.com/3yearsZhuang/Aervox-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/aervox-dark.svg"><img src="./assets/aervox.svg" width="370" alt="Aervox · 思隅 · 陪你聊天、整理日记，记住你在意的小事。"></picture></a>
 <a href="https://github.com/3yearsZhuang/Z.Env"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zenv-dark.svg"><img src="./assets/zenv.svg" width="370" alt="Z.Env · 选个项目，看看本机还缺哪些开发工具。"></picture></a><br>
-<a href="https://github.com/3yearsZhuang/dev-AscendC-3yearsZ"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ascend-dark.svg"><img src="./assets/ascend.svg" width="370" alt="Ascend C 赛事技能集 · 从算子设计到调优，把评测得分和源码对上。"></picture></a>
-<a href="https://github.com/3yearsZhuang/CS-Web-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/club-dark.svg"><img src="./assets/club.svg" width="370" alt="计算机协会官网 · 希望之峰学院计算机协会的线上门面。"></picture></a>
 </p>
 
 ### ✦ Tech Stack
