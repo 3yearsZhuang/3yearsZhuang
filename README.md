@@ -7,6 +7,8 @@
 
 哪怕是造轮子也好，做点自己喜欢的东西～
 
+[✦ 个人博客](https://3yearszhuang.github.io/3yearsZhuang/)
+
 <p align="center">
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/3yearsZhuang/3yearsZhuang/profile-banners/night-sky-mobile.png"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/3yearsZhuang/3yearsZhuang/profile-banners/day-mobile.png"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/3yearsZhuang/3yearsZhuang/profile-banners/night-sky.png"><img src="https://raw.githubusercontent.com/3yearsZhuang/3yearsZhuang/profile-banners/day.png" width="745" alt="3yearsZhuang · 星海与鲸"></picture>
 </p>
