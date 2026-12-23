@@ -39,6 +39,8 @@ python3 blog/preview.py
 
 `docs/` 是可直接托管的静态站点，包含 HTML、CSS、图片、Pagefind 搜索索引、订阅和站点地图。`docs/api/` 只含预生成的 JSON。保留 `.nojekyll` 和上游许可、署名文件。预览与托管不需要安装 Node 或访问私有仓库。
 
+[静态站点补丁](static.patch) 在公共布局中移除了主题默认页脚。RSS、Atom 和站点地图仍分别通过 `rss.xml`、`atom.xml` 和 `sitemap-index.xml` 提供。
+
 ## 写作和更新
 
 在仓库根目录操作。文章和动态都用 UTF-8 编码的 Markdown 文件，每条内容一个文件。仓库公开，草稿、未发布的图片和 Git 历史也可以被访问。请把私密内容留在仓库外。

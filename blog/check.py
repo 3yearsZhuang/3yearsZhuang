@@ -76,6 +76,8 @@ if __name__ == "__main__":
     pages = list(root.rglob("*.html"))
     for page in pages:
         text = page.read_text()
+        if 'id="copyright-year"' in text or '<span>Powered by</span>' in text:
+            raise ValueError(f"Unexpected default theme footer in {page}")
         if "127.0.0.1:8000" in text or "://firefly.cuteleaf.cn" in text:
             raise ValueError(f"Development URL in {page.name}")
         if 'id="search-switch"' in text:
