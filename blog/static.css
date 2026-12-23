@@ -1,0 +1,69 @@
+/* The navigation mini player is on a dark glass background in the 3D view. */
+html:has(.music-visualizer-page) #music-nav-panel .music-title,
+html:has(.music-visualizer-page) #music-nav-panel .music-artist,
+html:has(.music-visualizer-page) #music-nav-panel .btn-prev,
+html:has(.music-visualizer-page) #music-nav-panel .btn-next {
+    color: #f5f2ff;
+}
+html:has(.music-visualizer-page) #music-nav-panel .btn-play {
+    color: #361934;
+    background: #ffc7e2;
+}
+#wallpaper-wrapper .empty-banner {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 18% 95%, #f2adc7, transparent 53%),
+                radial-gradient(ellipse at 94% 68%, #98cfe7, transparent 51%),
+                linear-gradient(155deg, #252639, #76587e 60%, #dbaabc);
+}
+
+/* Keep the lyrics legible over the brightest visualizer bars. */
+.music-visualizer-page .music-visualizer__lyrics {
+    background: radial-gradient(ellipse at 42% 50%, #09071399 0%, #09071366 42%, transparent 72%);
+}
+.music-visualizer-page .music-visualizer__lyrics--playing
+.music-visualizer__lyric-line:not(.music-visualizer__lyric-line--past):not(.music-visualizer__lyric-line--active) {
+    color: #fff;
+    opacity: .82;
+    text-shadow: 0 1px 3px #080411, 0 0 7px #080411;
+}
+
+/* Fit the theme mascot into the left margin on laptop displays. */
+@media (min-width: 769px) and (max-width: 1439px) {
+    #spine-model-container {
+        transform-origin: left bottom;
+        scale: .72;
+        translate: -16px 0;
+    }
+}
+
+/* The fullscreen player keeps dark menus even when the blog uses light mode. */
+html:has(.music-visualizer-page) #navbar.hybrid-navbar .dropdown-content {
+    --hybrid-nav-panel-surface: rgb(19 18 29 / 94%);
+    --hybrid-nav-panel-border: rgb(255 255 255 / 18%);
+}
+html:has(.music-visualizer-page) #navbar .dropdown-content .dropdown-item {
+    color: #f6f3fc;
+}
+html:has(.music-visualizer-page) #navbar .dropdown-item :is(span, svg) {
+    color: inherit;
+}
+html:has(.music-visualizer-page) #navbar .dropdown-item:is(:hover, :focus-visible) {
+    color: #ffd4ec;
+    background-color: rgb(255 170 218 / 15%);
+}
+html:has(.music-visualizer-page) #navbar .dropdown-item:focus-visible {
+    outline: 2px solid #ffd4ec;
+    outline-offset: -2px;
+}
+
+/* Keep the small line drawing legible on the glass header and in the drawer. */
+.hybrid-navbar .navbar-logo .navbar-logo-mark {
+    width: 1.8rem;
+    height: 1.8rem;
+    color: inherit;
+}
+
+html:not(.dark):not(:has(.music-visualizer-page)) .hybrid-navbar .navbar-logo {
+    color: var(--primary-800);
+}

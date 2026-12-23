@@ -1,0 +1,1164 @@
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -71,5 +71,5 @@
+ 	site: siteConfig.site_url,
+ 
+-	base: "/",
++	base: "/3yearsZhuang/",
+ 	trailingSlash: "always",
+ 
+@@ -126,4 +126,6 @@
+ 		swup({
++			// The visualizer can keep the browser busy from the first frame.
++			loadOnIdle: false,
+ 			theme: false,
+ 			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
+ 			// the default value `transition-` cause transition delay
+--- a/scripts/verify-built-assets.mjs
++++ b/scripts/verify-built-assets.mjs
+@@ -118,5 +118,5 @@
+ 			if (/^[a-z][a-z\d+.-]*:/i.test(reference))
+ 				throw new Error("Unsupported asset URL scheme");
+-			const decoded = pathname(reference);
++			const decoded = pathname(reference).replace(/^\/3yearsZhuang\//, "/");
+ 			if (!decoded || decoded.includes("\0") || decoded.includes("\\"))
+ 				throw new Error("Invalid local asset path");
+@@ -204,5 +204,5 @@
+ 			"/",
+ 			article ? path.relative(root, article) : "/posts/index.html",
+-			"/guestbook/",
++			"/archive/",
+ 		];
+ 	}
+--- a/src/components/features/albums/AlbumCard.astro
++++ b/src/components/features/albums/AlbumCard.astro
+@@ -15,5 +15,5 @@
+ 
+ <a
+-	href={`/albums/${album.id}/`}
++	href={`${import.meta.env.BASE_URL}albums/${album.id}/`}
+ 	data-tags={album.tags?.join(",") || ""}
+ 	class="album-card group relative block overflow-hidden rounded-xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+--- a/src/components/features/fancybox/FancyboxManager.astro
++++ b/src/components/features/fancybox/FancyboxManager.astro
+@@ -4,4 +4,5 @@
+ 
+ <script>
++  import "@/styles/fancybox-custom.css";
+   import { loadFancyboxL10n } from "@/utils/fancybox-l10n";
+ 
+@@ -149,5 +150,5 @@
+       // 按需加载样式：仅在确认存在可绑定图片时引入，避免无图页面加载 Fancybox CSS
+       await import("@fancyapps/ui/dist/fancybox/fancybox.css");
+-      await import("@/styles/fancybox-custom.css");
++
+     }
+ 
+--- a/src/components/features/music/MusicPlayer.astro
++++ b/src/components/features/music/MusicPlayer.astro
+@@ -51,5 +51,5 @@
+ <div class="flex items-center gap-2 mb-2 px-1">
+     <!-- Circular Cover -->
+-    <a href="/music/" class="music-cover-link relative shrink-0 w-14 h-14 group" title="音乐可视化" aria-label="音乐可视化">
++    <a href={import.meta.env.BASE_URL + "music/"} class="music-cover-link relative shrink-0 w-14 h-14 group" title="音乐可视化" aria-label="音乐可视化">
+             <div class="w-full h-full rounded-full overflow-hidden shadow-lg border-2 border-white dark:border-neutral-700 relative z-10 bg-(--primary)/10 flex items-center justify-center">
+             <Icon is:inline name="material-symbols:music-note-rounded" class="text-2xl text-(--primary) opacity-40 absolute" aria-hidden="true" />
+--- a/src/components/features/skills/SkillCard.astro
++++ b/src/components/features/skills/SkillCard.astro
+@@ -75,12 +75,12 @@
+ 						{skill.name}
+ 					</h3>
+-					<span
++					{skill.level && <span
+ 						class="shrink-0 ml-2 px-2 py-0.5 text-xs rounded-md bg-(--primary)/10 text-(--primary) font-medium"
+ 					>
+ 						{getLevelText(skill.level)}
+-					</span>
++					</span>}
+ 				</div>
+ 				<p class="text-xs text-black/50 dark:text-white/50">
+-					{formatExperience(skill.experience)}
++					{skill.experience && formatExperience(skill.experience)}
+ 				</p>
+ 			</div>
+@@ -93,5 +93,5 @@
+ 		</p>
+ 
+-		<div class="mt-3 w-full bg-(--btn-regular-bg) rounded-full h-1.5">
++		{skill.level && <div class="mt-3 w-full bg-(--btn-regular-bg) rounded-full h-1.5">
+ 			<div
+ 				class="h-1.5 rounded-full transition-all duration-500"
+@@ -99,5 +99,5 @@
+ 			>
+ 			</div>
+-		</div>
++		</div>}
+ 	</div>
+ 
+--- a/src/components/features/spine-model/SpineModel.astro
++++ b/src/components/features/spine-model/SpineModel.astro
+@@ -38,31 +38,9 @@
+     if (existingLink) return;
+ 
+-    // 首先尝试加载 CDN CSS
+-    const cdnLink = document.createElement("link");
+-    cdnLink.rel = "stylesheet";
+-    cdnLink.href =
+-      "https://unpkg.com/@esotericsoftware/spine-player@4.2.*/dist/spine-player.min.css";
+-
+-    // 监听加载失败事件，自动回退到本地文件
+-    cdnLink.onerror = function () {
+-      console.warn("⚠️ Spine CSS CDN failed, trying local fallback...");
+-
+-      // 移除失败的 CDN link
+-      if (cdnLink.parentNode) {
+-        cdnLink.parentNode.removeChild(cdnLink);
+-      }
+-
+-      // 创建本地备用 CSS link
+-      const localLink = document.createElement("link");
+-      localLink.rel = "stylesheet";
+-      localLink.href = cssPath;
+-      localLink.onerror = function () {
+-        console.error("❌ Failed to load Spine CSS");
+-      };
+-
+-      document.head.appendChild(localLink);
+-    };
+-
+-    document.head.appendChild(cdnLink);
++    const link = document.createElement("link");
++    link.rel = "stylesheet";
++    link.href = cssPath;
++    document.head.appendChild(link);
++
+   }
+ 
+@@ -190,25 +168,7 @@
+         console.log("📦 Loading Spine runtime...");
+         const script = document.createElement("script");
+-        script.src =
+-          "https://unpkg.com/@esotericsoftware/spine-player@4.2.*/dist/iife/spine-player.min.js";
+-        script.onload = () => {
+-          console.log("✅ Spine runtime loaded from CDN");
+-          resolve();
+-        };
+-        script.onerror = (_error) => {
+-          console.warn("⚠️ CDN failed, trying local fallback...");
+-
+-          // 尝试本地回退
+-          const fallbackScript = document.createElement("script");
+-          fallbackScript.src = jsPath;
+-          fallbackScript.onload = () => {
+-            console.log("✅ Spine runtime loaded from local fallback");
+-            resolve();
+-          };
+-          fallbackScript.onerror = () => {
+-            reject(new Error("Failed to load Spine runtime"));
+-          };
+-          document.head.appendChild(fallbackScript);
+-        };
++        script.src = jsPath;
++        script.onload = resolve;
++        script.onerror = () => reject(new Error("Spine runtime failed to load"));
+         document.head.appendChild(script);
+       });
+--- a/src/components/layouts/WallpaperBanner.astro
++++ b/src/components/layouts/WallpaperBanner.astro
+@@ -194,5 +194,5 @@
+ }>
+     <!-- 背景图片显示 -->
+-    {hasMultipleImages ? (
++    {!backgroundImages.mobile.length && !backgroundImages.desktop.length ? <div class="empty-banner" /> : hasMultipleImages ? (
+     /* 轮播模式：渲染所有图片为 slide-item */
+     <div class:list={["relative h-full w-full bg-(--page-bg)", `effect-${bannerCarouselEffect}`]} id="banner-images-container"
+--- a/src/components/organisms/Footer.astro
++++ b/src/components/organisms/Footer.astro
+@@ -75,5 +75,5 @@
+         class="transition link text-(--primary) font-medium"
+         target="_blank"
+-        href={`https://github.com/${personalInfo.social.githubUsername}/Firefly`}>Firefly</a
++        href={`https://github.com/CuteLeaf/Firefly`}>Firefly</a
+       >
+       <span aria-hidden="true">&</span>
+@@ -86,5 +86,5 @@
+       <a
+         class="transition link text-(--primary) font-medium"
+-        href="/">MizukiCanFly</a
++        href={url("/")}>MizukiCanFly</a
+       >
+     </div>
+--- a/src/components/pages/dynamic/DynamicItemTemplate.astro
++++ b/src/components/pages/dynamic/DynamicItemTemplate.astro
+@@ -20,5 +20,5 @@
+ 		<article>
+ 			<header class="dynamic-entry-header">
+-				<a href={profileUrl} class="dynamic-avatar" aria-label={profileLabel}>
++				{profileConfig.avatar && <a href={profileUrl} class="dynamic-avatar" aria-label={profileLabel}>
+ 					<ImageWrapper
+ 						src={profileConfig.avatar || ""}
+@@ -29,5 +29,5 @@
+ 						fadeIn={false}
+ 					/>
+-				</a>
++				</a>}
+ 				<div class="dynamic-identity">
+ 					<a href={profileUrl} class="dynamic-author" aria-label={profileLabel}>
+--- a/src/components/widgets/Announcement.astro
++++ b/src/components/widgets/Announcement.astro
+@@ -2,5 +2,5 @@
+ import { Icon } from "astro-icon/components";
+ import WidgetLayout from "@/components/widgets/common/WidgetLayout.astro";
+-import { announcementConfig } from "@/config/announcementConfig";
++import { announcementConfig } from "@/config";
+ import I18nKey from "@/i18n/i18nKey";
+ import { i18n } from "@/i18n/translation";
+@@ -46,5 +46,5 @@
+           config.link && config.link.enable !== false && (
+             <a
+-              href={config.link.url}
++              href={config.link.external ? config.link.url : import.meta.env.BASE_URL + config.link.url.replace(/^\//, "")}
+               target={config.link.external ? "_blank" : "_self"}
+               rel={config.link.external ? "noopener noreferrer" : undefined}
+--- a/src/components/widgets/Profile.astro
++++ b/src/components/widgets/Profile.astro
+@@ -2,5 +2,5 @@
+ import { Icon } from "astro-icon/components";
+ import ImageWrapper from "@/components/atoms/Image/ImageWrapper.astro";
+-import { profileConfig } from "@/config/profileConfig";
++import { profileConfig } from "@/config";
+ import { url } from "@/utils/url-utils";
+ 
+@@ -14,6 +14,6 @@
+ 
+ <div class:list={["card-base", "p-3", className]} style={style}>
+-  <a
+-    aria-label="Go to About Page"
++  {profileConfig.avatar && <a
++    aria-label="关于我"
+     href={url("/about/")}
+     class="group block relative mx-auto mt-1 lg:mx-0 lg:mt-0 mb-3
+@@ -38,5 +38,5 @@
+       sizes="350px"
+     />
+-  </a>
++  </a>}
+   <div class="px-2">
+     <div
+@@ -79,5 +79,5 @@
+                         </a>
+                     } else {
+-                        return <a rel="me" aria-label={item.name} href={item.url} target="_blank" class={className}>
++                        return <a rel="me" aria-label={item.name} href={url(item.url)} target="_blank" class={className}>
+                             <Icon is:inline name={item.icon} class="text-[1.5rem]"></Icon>
+                             {showName && item.name}
+@@ -106,5 +106,5 @@
+                         </a>
+                     } else {
+-                        return <a rel="me" aria-label={item.name} href={item.url} target="_blank"
++                        return <a rel="me" aria-label={item.name} href={url(item.url)} target="_blank"
+                                             class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
+                                 <Icon is:inline name={item.icon} class="text-[1.5rem]"></Icon>
+--- a/src/components/widgets/SiteInfo.astro
++++ b/src/components/widgets/SiteInfo.astro
+@@ -191,5 +191,5 @@
+ 		label: i18n(I18nKey.siteInfoBlogVersion),
+ 		value: `MizukiCanFly v${blogVersion}`,
+-		href: `https://github.com/${personalInfo.social.githubUsername}/Firefly`,
++		href: `https://github.com/${personalInfo.social.githubUsername}/3yearsZhuang`,
+ 	},
+ 	{
+--- a/src/components/widgets/calendar/Calendar.svelte
++++ b/src/components/widgets/calendar/Calendar.svelte
+@@ -182,5 +182,5 @@
+ async function fetchCalendarData() {
+ 	try {
+-		const res = await fetch("/api/calendar-data.json");
++		const res = await fetch(import.meta.env.BASE_URL + "api/calendar-data.json");
+ 		const data = await res.json();
+ 		if (Array.isArray(data)) {
+@@ -531,5 +531,5 @@
+ 						{@const dateStr = `${parseInt(m)}-${parseInt(d)}`}
+ 						<a
+-							href="/posts/{post.id}/"
++							href="{import.meta.env.BASE_URL}posts/{post.id}/"
+ 							class="flex items-center justify-between text-sm transition-colors px-2 py-2 rounded-lg group border border-transparent
+ 								{isCurrentPost
+--- a/src/components/widgets/calendar/components/PostList.svelte
++++ b/src/components/widgets/calendar/components/PostList.svelte
+@@ -52,5 +52,5 @@
+ 				{@const isCurrentPost = post.id === currentPostId}
+ 				<a
+-					href="/posts/{post.id}/"
++					href="{import.meta.env.BASE_URL}posts/{post.id}/"
+ 					class={getContainerClass(isCurrentPost)}
+ 				>
+--- a/src/config/backgroundWallpaper.ts
++++ b/src/config/backgroundWallpaper.ts
+@@ -1,4 +1,5 @@
+ import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
+ import type { FullscreenWallpaperConfig } from "@/types/config";
++import { personalInfo } from "./personalInfo";
+ 
+ export const backgroundWallpaper: BackgroundWallpaperConfig = {
+@@ -6,5 +7,5 @@
+ 	mode: "banner",
+ 	// 是否启用背景视频播放，配置后将在导航栏显示视频播放按钮
+-	playerEnable: true,
++	playerEnable: false,
+ 	/**
+ 	 * 背景图片配置
+@@ -40,27 +41,7 @@
+ 		// 桌面背景图片（支持单张或多张随机）
+ 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
+-		desktop: [
+-			"assets/images/DesktopWallpaper/d1.avif",
+-			"assets/images/DesktopWallpaper/d2.avif",
+-			"assets/images/DesktopWallpaper/d3.avif",
+-			"assets/images/DesktopWallpaper/d4.avif",
+-			"assets/images/DesktopWallpaper/d5.avif",
+-			"assets/images/DesktopWallpaper/d6.avif",
+-		],
+-		// 移动背景图片（支持单张或多张随机）
+-		// mobile: "assets/images/MobileWallpaper/m1.avif",
+-		mobile: [
+-			"assets/images/MobileWallpaper/m1.avif",
+-			"assets/images/MobileWallpaper/m2.avif",
+-			"assets/images/MobileWallpaper/m3.avif",
+-			"assets/images/MobileWallpaper/m4.avif",
+-			"assets/images/MobileWallpaper/m5.avif",
+-			"assets/images/MobileWallpaper/m6.avif",
+-		],
+-		// 背景视频播放地址
+-		// 支持单个视频路径（字符串）或多个视频循环（数组，参考上面壁纸配置）
+-		// 支持远程视频URL，本地视频请放在 public/assets/videos/ 目录下
+-		// playerUrl: "/assets/videos/firefly.mp4",
+-		playerUrl: "https://bed.twoleaf.cn/file/1785658612716_firefly.mp4",
++		desktop: [],
++		mobile: [],
++		playerUrl: "",
+ 	},
+ 	// 横幅壁纸和全屏壁纸共享配置
+@@ -75,16 +56,9 @@
+ 			enable: true,
+ 			// 主页横幅主标题
+-			title: "Mizuki Can Fly !!!!!",
++			title: personalInfo.site.title,
+ 			// 主页横幅主标题字体大小
+ 			titleSize: "4.5rem",
+ 			// 主页横幅副标题
+-			subtitle: [
+-				"In Reddened Chrysalis, I Once Rest",
+-				"From Shattered Sky, I Free Fall",
+-				"Amidst Silenced Stars, I Deep Sleep",
+-				"Upon Lighted Fyrefly, I Soon Gaze",
+-				"From Undreamt Night, I Thence Shine",
+-				"In Finalized Morrow, I Full Bloom",
+-			],
++			subtitle: ["庄某三岁的博客", "做点自己喜欢的东西。"],
+ 			// 主页横幅副标题字体大小
+ 			subtitleSize: "1.5rem",
+--- a/src/config/booknavConfig.ts
++++ b/src/config/booknavConfig.ts
+@@ -13,5 +13,5 @@
+ 	favicon: {
+ 		// 书签未填写 icon 时，是否自动获取目标站点的 favicon 图标
+-		enabled: true,
++		enabled: false,
+ 
+ 		// favicon 接口地址，{domain} 为占位符，会被替换成目标站点域名
+@@ -78,7 +78,7 @@
+ 			{
+ 				title: "Firefly",
+-				url: `https://github.com/${personalInfo.social.githubUsername}/Firefly`,
++				url: `https://github.com/CuteLeaf/Firefly`,
+ 				desc: "清晰美观的 Astro 个人博客主题模板",
+-				icon: "/favicon/firefly-32.png",
++				icon: "material-symbols:star-rounded",
+ 				weight: 10,
+ 			},
+@@ -144,11 +144,11 @@
+ 				url: "https://docs-firefly.cuteleaf.cn",
+ 				desc: "Firefly 主题模板文档",
+-				icon: "https://docs-firefly.cuteleaf.cn/logo.png",
++				icon: "material-symbols:menu-book",
+ 				weight: 10,
+ 			},
+ 			{
+-				title: "夏夜流萤",
++				title: personalInfo.site.title,
+ 				url: personalInfo.site.blogUrl,
+-				desc: "飞萤之火自无梦的长夜亮起",
++				desc: personalInfo.site.description,
+ 				weight: 9,
+ 			},
+--- a/src/config/dynamicConfig.ts
++++ b/src/config/dynamicConfig.ts
+@@ -13,5 +13,5 @@
+ 
+ 	// 是否为每条动态启用评论，需要先在 commentConfig.ts 启用评论系统
+-	showComment: true,
++	showComment: false,
+ 
+ 	// 每页显示的动态数量
+@@ -32,5 +32,5 @@
+ 
+ 		// Memos 实例地址
+-		apiUrl: "https://memos.example.com",
++		apiUrl: "",
+ 
+ 		// Memos 用户标识，如 "users/你的memos用户名"，用于过滤指定用户的动态
+--- a/src/config/sidebarConfig.ts
++++ b/src/config/sidebarConfig.ts
+@@ -119,5 +119,5 @@
+ 				siteInfo: {
+ 					// 未能识别的构建平台回退显示文本，可自定义
+-					unknownBuildPlatform: "Unknown CI",
++					unknownBuildPlatform: "Astro",
+ 				},
+ 			},
+@@ -274,5 +274,5 @@
+ 				siteInfo: {
+ 					// 未能识别的构建平台回退显示文本，可自定义
+-					unknownBuildPlatform: "Unknown CI",
++					unknownBuildPlatform: "Astro",
+ 				},
+ 			},
+@@ -316,5 +316,5 @@
+ 			position: "top",
+ 			showOnPostPage: true,
+-			specificConfig: { siteInfo: { unknownBuildPlatform: "Unknown CI" } },
++			specificConfig: { siteInfo: { unknownBuildPlatform: "Astro" } },
+ 		},
+ 		{
+--- a/src/config/sponsorConfig.ts
++++ b/src/config/sponsorConfig.ts
+@@ -20,5 +20,5 @@
+ 
+ 	// 是否在文章详情页底部显示打赏按钮
+-	showButtonInPost: true,
++	showButtonInPost: false,
+ 
+ 	// 打赏方式列表
+@@ -31,5 +31,5 @@
+ 			link: "",
+ 			description: "使用 支付宝 扫码打赏",
+-			enabled: true,
++			enabled: !!personalInfo.sponsor.alipayImage,
+ 		},
+ 		{
+@@ -39,5 +39,5 @@
+ 			link: "",
+ 			description: "使用 微信 扫码打赏",
+-			enabled: true,
++			enabled: !!personalInfo.sponsor.wechatImage,
+ 		},
+ 		{
+@@ -47,5 +47,5 @@
+ 			link: personalInfo.sponsor.kofi,
+ 			description: "Buy a Coffee for Firefly",
+-			enabled: true,
++			enabled: !!personalInfo.sponsor.kofi,
+ 		},
+ 		{
+@@ -55,26 +55,9 @@
+ 			link: personalInfo.sponsor.afdian,
+ 			description: "通过 爱发电 进行打赏",
+-			enabled: true,
++			enabled: !!personalInfo.sponsor.afdian,
+ 		},
+ 	],
+ 
+ 	// 打赏者列表（可选）
+-	sponsors: [
+-		// 示例：已实名打赏者
+-		{
+-			name: "夏叶",
+-			avatar:
+-				"https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640",
+-			amount: "¥50",
+-			date: "2025-10-01",
+-		},
+-
+-		// 示例：匿名打赏者
+-		{
+-			name: "匿名用户",
+-			// avatar: "",
+-			amount: "¥20",
+-			date: "2025-10-01",
+-		},
+-	],
++	sponsors: [],
+ };
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -11,4 +11,5 @@
+ import FontSetup from "@components/features/font-setup/FontSetup.astro";
+ import GithubCardManager from "@components/features/github-card/GithubCardManager.astro";
++import "@/styles/static.css";
+ import MusicManager from "@components/features/music/MusicManager.astro";
+ import SakuraEffect from "@components/features/sakura/SakuraEffect.astro";
+@@ -121,10 +122,12 @@
+ // 作者个人页（/about/）绝对 URL，作为 Person.url
+ const aboutUrl =
+-	toAbsoluteUrl("/about/", siteConfig.site_url) ?? siteConfig.site_url;
++	"https://github.com/3yearsZhuang";
+ // 站点 publisher logo（Organization.logo），用于首页 @graph 的 Organization 节点
+ const siteLogo = await getSiteLogo();
+ 
+ // canonical：对 /archive/ 与 /search/ 剥离查询串，避免筛选视图自我 canonical 到 ?tag= 等
+-const canonicalUrl = getCanonicalUrl(Astro.url);
++const canonicalUrl = Astro.url.pathname === import.meta.env.BASE_URL + "404/"
++	? new URL("../404.html", Astro.url).href
++	: getCanonicalUrl(Astro.url);
+ 
+ // OG 图片：文章走生成图/封面，非文章页回退到站点 logo
+@@ -134,5 +137,5 @@
+ const isGeneratedOg = siteConfig.post.generateOgImages && postSlug;
+ if (isGeneratedOg) {
+-	ogImageUrl = new URL(`/og/${postSlug}.png`, Astro.site).toString();
++	ogImageUrl = new URL(`${import.meta.env.BASE_URL}og/${postSlug}.png`, Astro.site).toString();
+ 	ogImageWidth = 1200;
+ 	ogImageHeight = 630;
+@@ -286,5 +289,5 @@
+       type="application/rss+xml"
+       title={profileConfig.name}
+-      href={`${Astro.site}rss.xml`}
++      href={`${new URL(import.meta.env.BASE_URL, Astro.site)}rss.xml`}
+     />
+ 
+@@ -293,5 +296,5 @@
+       type="application/atom+xml"
+       title={profileConfig.name}
+-      href={`${Astro.site}atom.xml`}
++      href={`${new URL(import.meta.env.BASE_URL, Astro.site)}atom.xml`}
+     />
+ 
+--- a/src/pages/about.astro
++++ b/src/pages/about.astro
+@@ -1,4 +1,5 @@
+ ---
+ 
++import { personalInfo } from "@/config/personalInfo";
+ import { getEntry, render } from "astro:content";
+ import Markdown from "@components/features/markdown/Markdown.astro";
+@@ -43,4 +44,4 @@
+     </div>
+     <!-- 打赏区块（原 sponsor 独立页面，已合并进关于我） -->
+-    <SponsorSection />
++    {(personalInfo.sponsor.alipayImage || personalInfo.sponsor.wechatImage || personalInfo.sponsor.kofi || personalInfo.sponsor.afdian) && <SponsorSection />}
+ </MainGridLayout>
+--- a/src/pages/acgn.astro
++++ b/src/pages/acgn.astro
+@@ -31,5 +31,5 @@
+ 
+ // TMDB 数据（失败回退本地缓存）
+-let tmdbItems: Awaited<ReturnType<typeof fetchTmdbItems>> = [];
++let tmdbItems: Awaited<ReturnType<typeof fetchTmdbItems>> = readTmdbLocalCache();
+ if (TMDB_API_KEY && TMDB_LIST_ID) {
+ 	try {
+@@ -66,5 +66,5 @@
+ );
+ 
+-const tmdbConfigured = !!(TMDB_API_KEY && TMDB_LIST_ID);
++const tmdbConfigured = true;
+ const bilibiliConfigured = !!BILIBILI_UID;
+ 
+@@ -104,5 +104,5 @@
+ 	{
+ 		id: "tmdb" as const,
+-		label: "TMDB",
++		label: "本地收藏",
+ 		configured: tmdbConfigured,
+ 		items: tmdbItemsStd,
+@@ -119,5 +119,5 @@
+ ---
+ 
+-<MainGridLayout title="二次元" description={i18n(I18nKey.animeSubtitle)}>
++<MainGridLayout title="二次元" description="番剧和影视收藏">
+   <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
+     <div class="card-base z-10 px-4 sm:px-6 md:px-9 py-4 sm:py-6 relative w-full">
+@@ -132,5 +132,5 @@
+         </div>
+         <p class="text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+-          {i18n(I18nKey.animeSubtitle)}
++          番剧和影视收藏
+         </p>
+         <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-2">
+@@ -139,11 +139,11 @@
+       </div>
+ 
+-      <MediaTabs
++      {tmdbItemsStd.length || bilibiliConfigured || bangumiConfigured ? <MediaTabs
+         client:load
+-        sources={sources}
+-        initialSource="bilibili"
++        sources={sources.filter(source => source.configured)}
++        initialSource="tmdb"
+         bangumiFetchConfig={bangumiFetchConfig}
+         bangumiSubjectBaseUrl={bangumiSubjectBaseUrl}
+-      />
++      /> : <p class="my-6">暂未添加番剧或影视收藏。</p>}
+     </div>
+   </div>
+--- a/src/pages/albums/[id]/index.astro
++++ b/src/pages/albums/[id]/index.astro
+@@ -83,5 +83,5 @@
+ 					<div class="relative z-20 self-start">
+ 						<a
+-							href="/albums/"
++							href={import.meta.env.BASE_URL + "albums/"}
+ 							class="inline-flex items-center gap-1.5 text-sm text-white/90 hover:text-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg transition-colors border border-white/10 active:scale-95"
+ 						>
+@@ -146,5 +146,5 @@
+ 				<div class="card-base px-6 py-4">
+ 					<a
+-						href="/albums/"
++						href={import.meta.env.BASE_URL + "albums/"}
+ 						class="inline-flex items-center gap-1 text-sm text-(--primary) hover:underline mb-3"
+ 					>
+--- a/src/pages/albums.astro
++++ b/src/pages/albums.astro
+@@ -41,12 +41,7 @@
+ 	<script>
+ 		import("../scripts/right-sidebar-layout.js");
+-		import { loadIconify } from "../utils/icon-loader";
+-
+-		loadIconify().catch((error) => {
+-			console.error("Failed to load Iconify:", error);
+-		});
+ 	</script>
+ 
+-	<script is:inline src="/js/filter-tabs-handler.js"></script>
++	<script is:inline src={import.meta.env.BASE_URL + "js/filter-tabs-handler.js"}></script>
+ 	<script is:inline>
+ 		(() => {
+@@ -118,7 +113,4 @@
+ 							{i18n(I18nKey.albumsEmpty)}
+ 						</h3>
+-						<p class="text-black/60 dark:text-white/60">
+-							{i18n(I18nKey.albumsEmptyDesc)}
+-						</p>
+ 					</div>
+ 				)
+--- a/src/pages/atom.astro
++++ b/src/pages/atom.astro
+@@ -41,10 +41,10 @@
+                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                     <code class="bg-(--card-bg) px-3 py-2 rounded-lg text-sm font-mono text-75 border border-(--line-divider) break-all">
+-                        {Astro.site}atom.xml
++                        {new URL(import.meta.env.BASE_URL, Astro.site)}atom.xml
+                     </code>
+                     <button
+                         id="copy-atom-btn"
+                         class="px-4 py-2 bg-(--primary) text-white rounded-lg hover:opacity-80 transition-all duration-200 font-medium text-sm whitespace-nowrap"
+-                        data-url={`${Astro.site}atom.xml`}
++                        data-url={`${new URL(import.meta.env.BASE_URL, Astro.site)}atom.xml`}
+                         data-copied-text={i18n(I18nKey.atomCopied)}
+                         data-failed-text={i18n(I18nKey.rssCopyFailed)}
+@@ -66,5 +66,5 @@
+                     <article class="bg-(--card-bg) rounded-xl p-4 border border-(--line-divider) hover:border-(--primary) transition-all duration-300">
+                         <h3 class="text-lg font-semibold text-90 mb-2 hover:text-(--primary) transition-colors">
+-                            <a href={`/posts/${post.id}/`} class="hover:underline">
++                            <a href={`${import.meta.env.BASE_URL}posts/${post.id}/`} class="hover:underline">
+                                 {post.data.title}
+                             </a>
+--- a/src/pages/booknav.astro
++++ b/src/pages/booknav.astro
+@@ -493,12 +493,7 @@
+   <script>
+     import("../scripts/right-sidebar-layout.js");
+-    import { loadIconify } from "../utils/icon-loader";
+-
+-    loadIconify().catch((error) => {
+-      console.error("Failed to load Iconify:", error);
+-    });
+   </script>
+ 
+-  <script is:inline src="/js/filter-tabs-handler.js"></script>
++  <script is:inline src={import.meta.env.BASE_URL + "js/filter-tabs-handler.js"}></script>
+ 
+   <style is:global>
+--- a/src/pages/devices.astro
++++ b/src/pages/devices.astro
+@@ -26,5 +26,4 @@
+ 
+ <MainGridLayout title={i18n(I18nKey.devices)}>
+-	<!-- 引入右侧边栏布局管理器 -->
+ 	<script>
+ 		import("../scripts/right-sidebar-layout.js");
+@@ -46,5 +45,5 @@
+ 			</div>
+ 
+-			<!-- 过滤按钮 -->
++			{!brands.length && <p class="my-6">暂未添加设备。</p>}
+ 			<div class="mb-6">
+ 				<div class="filter-container flex flex-wrap gap-2">
+@@ -98,5 +97,5 @@
+ 
+ 	<!-- 使用全局脚本，确保 swup 切换后仍能重新初始化 -->
+-	<script is:inline src="/js/devices-page-handler.js"></script>
++	<script is:inline src={import.meta.env.BASE_URL + "js/devices-page-handler.js"}></script>
+ </MainGridLayout>
+ 
+--- a/src/pages/diary.astro
++++ b/src/pages/diary.astro
+@@ -54,12 +54,7 @@
+ 	<script>
+ 		import("../scripts/right-sidebar-layout.js");
+-		import { loadIconify } from "../utils/icon-loader";
+-
+-		loadIconify().catch((error) => {
+-			console.error("Failed to load Iconify:", error);
+-		});
+ 	</script>
+ 
+-	<script is:inline src="/js/filter-tabs-handler.js"></script>
++	<script is:inline src={import.meta.env.BASE_URL + "js/filter-tabs-handler.js"}></script>
+ 
+ 	<div
+@@ -172,5 +167,5 @@
+ 					class="text-center mt-8 text-black/50 dark:text-white/50 text-sm italic"
+ 				>
+-					{i18n(I18nKey.diaryTips)}
++					{diaryApiUrl && i18n(I18nKey.diaryTips)}
+ 				</div>
+ 			</div>
+--- a/src/pages/gallery/[album].astro
++++ b/src/pages/gallery/[album].astro
+@@ -9,4 +9,4 @@
+ }
+ 
+-return Astro.redirect(`/albums/${Astro.params.album ?? ""}/`);
++return Astro.redirect(`${import.meta.env.BASE_URL}albums/${Astro.params.album ?? ""}/`);
+ ---
+--- a/src/pages/gallery/index.astro
++++ b/src/pages/gallery/index.astro
+@@ -1,3 +1,3 @@
+ ---
+-return Astro.redirect("/albums/");
++return Astro.redirect(import.meta.env.BASE_URL + "albums/");
+ ---
+--- a/src/pages/guestbook.astro
++++ b/src/pages/guestbook.astro
+@@ -71,33 +71,4 @@
+   </div>
+ 
+-  <!-- 评论区 -->
+-  <div class="mt-4">
+-    {isCommentEnabled ? (
+-      <Comment post={guestbookPost} customPath="/guestbook/" />
+-    ) : (
+-      <div class="card-base p-8 mb-6 relative overflow-hidden">
+-        <div class="text-center py-8 text-(--content-meta)">
+-          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-(--btn-regular-bg) flex items-center justify-center">
+-            <svg
+-              class="w-8 h-8 text-(--primary)"
+-              fill="none"
+-              stroke="currentColor"
+-              viewBox="0 0 24 24"
+-            >
+-              <path
+-                stroke-linecap="round"
+-                stroke-linejoin="round"
+-                stroke-width="2"
+-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+-              ></path>
+-            </svg>
+-          </div>
+-          <p class="text-base mb-2">{i18n(I18nKey.commentNotConfigured)}</p>
+-          <p class="text-sm text-(--content-meta) opacity-75">
+-            {i18n(I18nKey.guestbookCommentHint)}
+-          </p>
+-        </div>
+-      </div>
+-    )}
+-  </div>
++  {isCommentEnabled && <Comment post={guestbookPost} customPath="/guestbook/" />}
+ </MainGridLayout>
+--- a/src/pages/llms.txt.ts
++++ b/src/pages/llms.txt.ts
+@@ -19,4 +19,7 @@
+ // 主要页面：首页 / 归档 / 关于始终包含；其余按开关过滤
+ const KEY_PAGES: KeyPage[] = [
++	{ labelKey: I18nKey.music, path: "/music/", isEnabled: () => true },
++	{ labelKey: I18nKey.anime, path: "/acgn/", isEnabled: () => true },
++	{ labelKey: I18nKey.search, path: "/search/", isEnabled: () => true },
+ 	{ labelKey: I18nKey.home, path: "/", isEnabled: () => true },
+ 	{ labelKey: I18nKey.archive, path: "/archive/", isEnabled: () => true },
+@@ -48,5 +51,5 @@
+ 	{
+ 		labelKey: I18nKey.gallery,
+-		path: "/gallery/",
++		path: "/albums/",
+ 		descKey: I18nKey.galleryDescription,
+ 		isEnabled: () => !!siteConfig.pages?.gallery,
+@@ -108,5 +111,5 @@
+ 	lines.push("", "## Recent Posts");
+ 	for (const post of recentPosts) {
+-		const link = abs(url(`/posts/${post.id}/`));
++		const link = abs(`/posts/${post.id}/`);
+ 		const desc = post.data.description || "";
+ 		lines.push(
+--- a/src/pages/og/[...slug].ts
++++ b/src/pages/og/[...slug].ts
+@@ -9,6 +9,5 @@
+ import { removeFileExtension } from "@/utils/url-utils";
+ 
+-import { profileConfig } from "../../config/profileConfig";
+-import { siteConfig } from "../../config/siteConfig";
++import { profileConfig, siteConfig } from "@/config";
+ 
+ export const prerender = true;
+--- a/src/pages/posts/[...slug].astro
++++ b/src/pages/posts/[...slug].astro
+@@ -113,5 +113,5 @@
+ // 作者个人页（/about/）绝对 URL，用于 author.url 指向唯一标识作者的页面
+ const aboutUrl =
+-	toAbsoluteUrl("/about/", siteConfig.site_url) ?? siteConfig.site_url;
++	"https://github.com/3yearsZhuang";
+ 
+ // 作者实体：与首页/about 的 Person 共用同一 @id（#person），author 用 @id 关联
+@@ -141,7 +141,5 @@
+ 	breadcrumbItems.push({
+ 		name: entry.data.category,
+-		url:
+-			toAbsoluteUrl(getCategoryUrl(entry.data.category), siteConfig.site_url) ??
+-			siteConfig.site_url,
++		url: new URL(getCategoryUrl(entry.data.category), siteConfig.site_url).href,
+ 	});
+ }
+--- a/src/pages/projects.astro
++++ b/src/pages/projects.astro
+@@ -76,12 +76,7 @@
+ 	<script>
+ 		import("../scripts/right-sidebar-layout.js");
+-		import { loadIconify } from "../utils/icon-loader";
+-
+-		loadIconify().catch((error) => {
+-			console.error("Failed to load Iconify:", error);
+-		});
+ 	</script>
+ 
+-	<script is:inline src="/js/filter-tabs-handler.js"></script>
++	<script is:inline src={import.meta.env.BASE_URL + "js/filter-tabs-handler.js"}></script>
+ 
+ 	<div
+--- a/src/pages/robots.txt.ts
++++ b/src/pages/robots.txt.ts
+@@ -3,10 +3,10 @@
+ const robotsTxt = `
+ User-agent: *
+-Disallow: /_astro/
+-Disallow: /archive/?tag=
+-Disallow: /archive/?category=
+-Disallow: /archive/?uncategorized=
++Disallow: ${import.meta.env.BASE_URL}_astro/
++Disallow: ${import.meta.env.BASE_URL}archive/?tag=
++Disallow: ${import.meta.env.BASE_URL}archive/?category=
++Disallow: ${import.meta.env.BASE_URL}archive/?uncategorized=
+ 
+-Sitemap: ${new URL("sitemap-index.xml", import.meta.env.SITE).href}
++Sitemap: ${new URL(import.meta.env.BASE_URL + "sitemap-index.xml", import.meta.env.SITE).href}
+ `.trim();
+ 
+--- a/src/pages/rss.astro
++++ b/src/pages/rss.astro
+@@ -41,10 +41,10 @@
+                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                     <code class="bg-(--card-bg) px-3 py-2 rounded-lg text-sm font-mono text-75 border border-(--line-divider) break-all">
+-                        {Astro.site}rss.xml
++                        {new URL(import.meta.env.BASE_URL, Astro.site)}rss.xml
+                     </code>
+                     <button 
+                         id="copy-rss-btn"
+                         class="px-4 py-2 bg-(--primary) text-white rounded-lg hover:opacity-80 transition-all duration-200 font-medium text-sm whitespace-nowrap"
+-                        data-url={`${Astro.site}rss.xml`}
++                        data-url={`${new URL(import.meta.env.BASE_URL, Astro.site)}rss.xml`}
+                         data-copied-text={i18n(I18nKey.rssCopied)}
+                         data-failed-text={i18n(I18nKey.rssCopyFailed)}
+@@ -66,5 +66,5 @@
+                     <article class="bg-(--card-bg) rounded-xl p-4 border border-(--line-divider) hover:border-(--primary) transition-all duration-300">
+                         <h3 class="text-lg font-semibold text-90 mb-2 hover:text-(--primary) transition-colors">
+-                            <a href={`/posts/${post.id}/`} class="hover:underline">
++                            <a href={`${import.meta.env.BASE_URL}posts/${post.id}/`} class="hover:underline">
+                                 {post.data.title}
+                             </a>
+--- a/src/pages/rss.xml.ts
++++ b/src/pages/rss.xml.ts
+@@ -1,5 +1,4 @@
+ import rss, { type RSSFeedItem } from "@astrojs/rss";
+ import { getSortedPosts } from "@utils/content-utils";
+-import { formatDateI18nWithTime } from "@utils/date-utils";
+ import { renderFeedEntries } from "@utils/feed-utils";
+ import type { APIContext } from "astro";
+@@ -23,5 +22,5 @@
+ 		title: siteConfig.title,
+ 		description: siteConfig.subtitle || "No description",
+-		site: context.site ?? personalInfo.site.url,
++		site: new URL(import.meta.env.BASE_URL, context.site ?? personalInfo.site.url),
+ 		customData: `<templateTheme>MizukiCanFly</templateTheme>
+ 		<templateThemeVersion>${pkg.version}</templateThemeVersion>
+--- a/src/pages/skills.astro
++++ b/src/pages/skills.astro
+@@ -75,12 +75,7 @@
+ 	<script>
+ 		import("../scripts/right-sidebar-layout.js");
+-		import { loadIconify } from "../utils/icon-loader";
+-
+-		loadIconify().catch((error) => {
+-			console.error("Failed to load Iconify:", error);
+-		});
+ 	</script>
+ 
+-	<script is:inline src="/js/filter-tabs-handler.js"></script>
++	<script is:inline src={import.meta.env.BASE_URL + "js/filter-tabs-handler.js"}></script>
+ 
+ 	<div
+--- a/src/pages/timeline.astro
++++ b/src/pages/timeline.astro
+@@ -71,12 +71,7 @@
+ 	<script>
+ 		import("../scripts/right-sidebar-layout.js");
+-		import { loadIconify } from "../utils/icon-loader";
+-
+-		loadIconify().catch((error) => {
+-			console.error("Failed to load Iconify:", error);
+-		});
+ 	</script>
+ 
+-	<script is:inline src="/js/filter-tabs-handler.js"></script>
++	<script is:inline src={import.meta.env.BASE_URL + "js/filter-tabs-handler.js"}></script>
+ 
+ 	<div
+@@ -85,4 +80,5 @@
+ 		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full">
+ 			<PageHeader title={title} subtitle={subtitle} />
++			{!timelineData.length && <p class="my-6">暂未添加经历。</p>}
+ 
+ 			<div
+@@ -91,5 +87,5 @@
+ 				data-mizukicanfly-field="tabs"
+ 			>
+-				<FilterTabs tabs={filterTabs} dataAttr="type" />
++				{timelineData.length > 0 && <FilterTabs tabs={filterTabs} dataAttr="type" />}
+ 			</div>
+ 
+@@ -109,5 +105,5 @@
+ 				/>
+ 				<p class="text-black/40 dark:text-white/40 text-lg">
+-					No matching items
++					该分类下暂无经历。
+ 				</p>
+ 			</div>
+--- a/src/utils/feed-utils.ts
++++ b/src/utils/feed-utils.ts
+@@ -163,6 +163,6 @@
+ 		includeContent = true,
+ 	} = opts;
+-	const siteRoot = toAbsoluteUrl(site, "/");
+-	const selfLink = toAbsoluteUrl(site, "atom.xml");
++	const siteRoot = toAbsoluteUrl(site, import.meta.env.BASE_URL);
++	const selfLink = toAbsoluteUrl(site, import.meta.env.BASE_URL + "atom.xml");
+ 	const feedUpdated =
+ 		entries.reduce<Date | null>(
+--- a/src/utils/schema-image.ts
++++ b/src/utils/schema-image.ts
+@@ -2,5 +2,5 @@
+ import type { ImageMetadata } from "astro";
+ import { profileConfig } from "@/config/profileConfig";
+-import { siteConfig } from "@/config/siteConfig";
++import { siteConfig } from "@/config";
+ import { defaultFavicons } from "@/constants/icon";
+ import { url } from "./url-utils";
+@@ -82,5 +82,5 @@
+ 	if (!img) return null;
+ 	return {
+-		url: new URL(url(img.src), base).toString(),
++		url: new URL(img.src, base).toString(),
+ 		width: img.width,
+ 		height: img.height,
+--- a/src/components/organisms/HybridNavbar.astro
++++ b/src/components/organisms/HybridNavbar.astro
+@@ -215,6 +215,9 @@
+ 	function isMatch(href: string) {
+ 		const current = normalize(window.location.pathname);
+-		const target = normalize(new URL(href, window.location.href).pathname);
+-		return target === "/" ? current === "/" : current === target || current.startsWith(`${target}/`);
++		const link = new URL(href, window.location.href);
++		if (link.origin !== window.location.origin) return false;
++		const target = normalize(link.pathname);
++		if (target === normalize(import.meta.env.BASE_URL)) return current === target;
++		return current === target || current.startsWith(`${target}/`);
+ 	}
+ 	function moveHighlight(item: HTMLElement | null) {
+@@ -243,4 +246,5 @@
+ 	items.forEach((item) => item.addEventListener("mouseenter", () => moveHighlight(item), { signal }));
+ 	nav?.addEventListener("mouseleave", syncActiveItem, { signal });
++	window.addEventListener("resize", syncActiveItem, { signal });
+ 	syncActiveItem();
+ 
+--- a/src/components/controls/HybridMobileDock.astro
++++ b/src/components/controls/HybridMobileDock.astro
+@@ -113,5 +113,7 @@
+ 	function syncPathTools() {
+ 		const pathname = window.location.pathname.replace(/\/$/, "") || "/";
+-		document.getElementById("hybrid-mobile-home-btn")?.classList.toggle("is-active", pathname === "/");
++		const base = import.meta.env.BASE_URL.replace(/\/$/, "");
++		document.getElementById("hybrid-mobile-home-btn")?.classList.toggle("is-active", pathname === (base || "/"));
++		musicButton?.classList.toggle("is-active", pathname === base + "/music");
+ 		const comment = toolsElement.querySelector<HTMLElement>('[data-hybrid-tool="comment"]');
+ 		if (comment) comment.hidden = !document.getElementById("post-comments");
+--- a/src/components/features/music/MusicManager.astro
++++ b/src/components/features/music/MusicManager.astro
+@@ -35,4 +35,9 @@
+ 
+ const publicMetingConfig = sanitizePublicMetingConfig(config.meting);
++// Static instance uses the public NetEase playlist through standard Meting endpoints.
++if (publicMetingConfig) {
++    delete publicMetingConfig.gdstudio;
++    delete publicMetingConfig.vipResolvers;
++}
+ const publicMusicMizukiCanFlyConfig = sanitizePublicMusicMizukiCanFlyConfig(
+ 	config.mizukicanfly,
+@@ -152,4 +157,5 @@
+         isMuted: false,
+         lyrics: [],
++        lyricsStatus: 'loading',
+         currentLrcIndex: -1,
+         initialized: false,
+@@ -166,4 +172,5 @@
+     // ── Event helpers ────────────────────────────────────────
+     function emit(name, detail) {
++        if (name === 'fm:lyrics') state.lyricsStatus = detail.status;
+         window.dispatchEvent(new CustomEvent(name, { detail: detail || {} }));
+     }
+@@ -225,19 +232,19 @@
+                     .replace(':id', m.id)
+                     .replace(':r', Math.random());
+-                var res = await fetch(fetchUrl, { credentials: 'omit' });
++                var res = await fetch(fetchUrl, { credentials: 'omit', signal: AbortSignal.timeout(3500) });
+                 if (!res.ok) throw new Error('HTTP ' + res.status);
+                 var data = await res.json();
+ 
+                 if (Array.isArray(data) && data.length > 0) {
+-                    state.playlist = data.map(function (item) {
++                    state.playlist = data.filter(function (item) { return item && safeRemoteUrl(item.url).startsWith('https://'); }).map(function (item) {
+                         return {
+                             name: item.title || item.name || 'Unknown',
+                             artist: item.author || item.artist || 'Unknown',
+-                            url: item.url,
+-                            pic: item.pic || item.cover || '',
+-                            lrc: item.lrc
++                            url: safeRemoteUrl(item.url),
++                            pic: safeRemoteUrl(item.pic || item.cover),
++                            lrc: safeRemoteUrl(item.lrc)
+                         };
+                     });
+-                    return;
++                    if (state.playlist.length) return;
+                 }
+             } catch (e) {
+@@ -603,4 +610,14 @@
+             if (!failedTrackIndices.has(index)) remaining.push(index);
+         }
++        // A reachable playlist can still contain unavailable or CORS-blocked tracks.
++        if (config.mode === 'hybrid' && config.localPlaylist.length &&
++            state.playlist !== config.localPlaylist &&
++            (!remaining.length || failedTrackIndices.size >= 2)) {
++            state.playlist = config.localPlaylist;
++            emit('fm:init', { playlist: state.playlist, playMode: state.playMode,
++                volume: state.volume, isMuted: state.isMuted });
++            loadTrack(0, true);
++            return;
++        }
+         if (remaining.length === 0) {
+             reportPlaybackError();
+@@ -721,12 +738,21 @@
+         // 切歌时更新系统媒体控件：标题/封面/进度归零
+         syncMediaSession('paused');
+-        emit('fm:lyrics', { lyrics: [], status: 'none' });
+-        if (playbackRequested) {
++        // Entering the visualizer can show lyrics without starting audio.
++        if (playbackRequested || document.querySelector('.music-visualizer-page')) {
+             loadLyrics(track, ver);
+-            tryPlayCurrentTrackUrl(ver);
+-        }
++        } else {
++            emit('fm:lyrics', { lyrics: [], status: 'none' });
++        }
++        if (playbackRequested) tryPlayCurrentTrackUrl(ver);
+     }
+ 
+     // ── Playback controls ────────────────────────────────────
++    window.addEventListener('fm:request-lyrics', function () {
++        var track = state.playlist[state.currentIndex];
++        if (track && !state.lyrics.length && state.lyricsStatus !== 'loading') {
++            loadLyrics(track, loadVersion);
++        }
++    });
++
+     function togglePlay() {
+         if (!state.playlist.length) return;
+@@ -747,5 +773,5 @@
+         } else {
+             currentTrackUrlIndex = 0;
+-            loadLyrics(state.playlist[state.currentIndex], ver);
++            if (!state.lyrics.length) loadLyrics(state.playlist[state.currentIndex], ver);
+             tryPlayCurrentTrackUrl(ver);
+         }
+@@ -995,5 +1021,5 @@
+         try {
+             var sourceMode = config.mode || 'meting';
+-            if (sourceMode === 'mizukicanfly' || sourceMode === 'hybrid') {
++            if (config.mizukicanfly.enabled && (sourceMode === 'mizukicanfly' || sourceMode === 'hybrid')) {
+                 try {
+                     await fetchMizukiCanFlyData();
+@@ -1082,5 +1108,5 @@
+                 durationStr: formatTime(audio.duration),
+ 				lyrics: state.lyrics,
+-				lyricsStatus: state.lyrics.length > 0 ? 'loaded' : 'none',
++				lyricsStatus: state.lyricsStatus,
+                 currentLrcIndex: state.currentLrcIndex,
+                 initialized: state.initialized,
+--- a/src/components/features/music-visualizer/LyricsOverlay.svelte
++++ b/src/components/features/music-visualizer/LyricsOverlay.svelte
+@@ -107,4 +107,5 @@
+ 
+ 	window.addEventListener("fm:lyrics", onLyrics as EventListener);
++	window.dispatchEvent(new Event("fm:request-lyrics"));
+ 	window.addEventListener("fm:lrc-index", onLrcIndex as EventListener);
+ });
+--- a/src/components/layouts/HybridNavDrawer.astro
++++ b/src/components/layouts/HybridNavDrawer.astro
+@@ -221,5 +221,6 @@
+ 		group.querySelector("[data-hybrid-nav-group-trigger]")?.addEventListener("click", () => toggleGroup(group), { signal });
+ 		const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+-		if (currentPath === "/music") {
++		const base = import.meta.env.BASE_URL.replace(/\/$/, "");
++		if (currentPath === base + "/music") {
+ 			toggleGroup(group, true);
+ 			return;
+@@ -227,6 +228,7 @@
+ 		const containsCurrent = Array.from(group.querySelectorAll<HTMLAnchorElement>("a[href]"))
+ 			.some((link) => {
+-				const path = new URL(link.href, window.location.href).pathname.replace(/\/$/, "") || "/";
+-				return currentPath === path || (path !== "/" && currentPath.startsWith(`${path}/`));
++				if (link.origin !== window.location.origin) return false;
++				const path = link.pathname.replace(/\/$/, "") || "/";
++				return currentPath === path || (path !== (base || "/") && currentPath.startsWith(`${path}/`));
+ 			});
+ 		if (containsCurrent) toggleGroup(group, true);
+--- a/src/utils/swup-hooks.ts
++++ b/src/utils/swup-hooks.ts
+@@ -296,8 +296,8 @@
+ 		// 早于 DOM 替换与 location.pathname 更新）
+ 		try {
+-			pendingMusicPage = new URL(
++			pendingMusicPage = isMusicVisualizerPage(new URL(
+ 				visit.to.url,
+ 				window.location.href,
+-			).pathname.startsWith("/music");
++			).pathname);
+ 		} catch {
+ 			pendingMusicPage = false;

@@ -1,0 +1,17 @@
+---
+import ArchivePanel from "@components/controls/ArchivePanel.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="搜索">
+  <div data-site-search-page>
+    <button type="button" data-open-search aria-haspopup="dialog" aria-controls="site-search"
+      class="card-base mb-4 flex w-full items-center gap-3 px-5 py-4 text-(--content-meta)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+      </svg>
+      搜索文章、标签或站内页面
+    </button>
+    <ArchivePanel />
+  </div>
+</MainGridLayout>

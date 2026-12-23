@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/right-sidebar-layout.zAIm0DhP.js","_astro/rolldown-runtime.CXHxssQy.js"])))=>i.map(i=>d[i]);
+import{r}from"./rolldown-runtime.CXHxssQy.js";import{t}from"./preload-helper.4hPthNBF.js";import{r as a}from"./icon-loader.C0KzI-KB.js";t(()=>import("./right-sidebar-layout.zAIm0DhP.js").then(o=>r(o.default,1)),__vite__mapDeps([0,1]));a().catch(o=>{console.error("Failed to load Iconify:",o)});

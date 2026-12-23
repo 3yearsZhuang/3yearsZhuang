@@ -1,0 +1,45 @@
+MizukiCanFly
+============
+
+Copyright 2024 saicaca
+Copyright 2025 CuteLeaf
+Copyright 2025 Matsuzaka Yuki
+Copyright 2026 3yearsZ
+
+本项目 (MizukiCanFly) 是以下上游项目的衍生作品 (Derivative Work)，
+将 Firefly 与 Mizuki 两个 Astro 博客主题融合为统一主题：
+
+  - Firefly (https://github.com/CuteLeaf/Firefly)
+      基于 Fuwari 扩展，MIT License
+      Copyright (c) 2024 saicaca
+      Copyright (c) 2025 CuteLeaf
+
+  - Mizuki (https://github.com/LyraVoid/Mizuki)
+      基于 Fuwari 扩展，Apache License 2.0
+      Copyright 2025 Matsuzaka Yuki
+
+  - Fuwari (https://github.com/saicaca/fuwari)
+      上游基础项目，MIT License（经由 Firefly 与 Mizuki 间接引入）
+      Copyright (c) 2023 saicaca
+
+许可说明
+--------
+
+  - 本项目整体及衍生自 Mizuki 的部分：
+      Apache License 2.0 — 见 LICENSE 文件
+
+  - 衍生自 Firefly / Fuwari 的 MIT 许可部分：
+      MIT License — 见 LICENSE.MIT 文件
+      （MIT 允许并入 Apache 2.0 项目，故 MIT 部分同时受 Apache 2.0 约束）
+
+修改声明
+--------
+
+  对上游代码的主要修改：
+    - 将 Mizuki 的功能页面、组件与数据层迁移并融合至 Firefly 主体结构
+    - 重构为 Atomic Design 组件架构 (atoms / molecules / features / widget)
+    - 新增 featurePages 配置开关控制 Mizuki 专有页面
+    - 统一数据层 (src/data/) 与工具函数 (src/utils/)
+    - 原始两个上游仓库作为 git submodule 保留在 packages/ 目录，未做修改
+
+  详细的修改与迁移历史见 git 提交记录。

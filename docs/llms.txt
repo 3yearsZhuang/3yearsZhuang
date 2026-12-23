@@ -1,0 +1,23 @@
+﻿# 3yearsZhuang
+> 庄某三岁的个人博客，写开发、算法和日常。
+
+## Key Pages
+- [音乐](https://3yearszhuang.github.io/3yearsZhuang/music/)
+- [追番](https://3yearszhuang.github.io/3yearsZhuang/acgn/)
+- [搜索](https://3yearszhuang.github.io/3yearsZhuang/search/)
+- [主页](https://3yearszhuang.github.io/3yearsZhuang/)
+- [归档](https://3yearszhuang.github.io/3yearsZhuang/archive/)
+- [关于我](https://3yearszhuang.github.io/3yearsZhuang/about/)
+- [友链](https://3yearszhuang.github.io/3yearsZhuang/friends/): 这里是我的朋友们，欢迎互相访问交流
+- [留言](https://3yearszhuang.github.io/3yearsZhuang/guestbook/): 欢迎在这里留下你的足迹，分享你的想法和建议
+- [动态](https://3yearszhuang.github.io/3yearsZhuang/dynamic/): 随手记下此刻的想法与日常。
+- [项目展示](https://3yearszhuang.github.io/3yearsZhuang/projects/): 我的作品展示
+- [相册](https://3yearszhuang.github.io/3yearsZhuang/albums/): 记录生活中的美好瞬间
+- [书签导航](https://3yearszhuang.github.io/3yearsZhuang/booknav/): 收藏一些好用的网站，按分类整理
+- [时间线](https://3yearszhuang.github.io/3yearsZhuang/timeline/): 我的成长轨迹
+- [技能](https://3yearszhuang.github.io/3yearsZhuang/skills/): 我的技术栈
+- [设备清单](https://3yearszhuang.github.io/3yearsZhuang/devices/): 我的设备
+- [日记](https://3yearszhuang.github.io/3yearsZhuang/diary/): 记录日常点滴
+
+## Recent Posts
+- [你好呀，这里是庄某三岁](https://3yearszhuang.github.io/3yearsZhuang/posts/hello/): 前端、后端、桌面端都写。这里记录我做东西时遇到的问题和找到的答案。

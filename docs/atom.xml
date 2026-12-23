@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://3yearszhuang.github.io/3yearsZhuang/</id>
+  <title type="text">3yearsZhuang</title>
+  <subtitle type="text">庄某三岁的博客</subtitle>
+  <updated>2026-12-23T00:00:00.000Z</updated>
+  <author><name>庄某三岁</name></author>
+  <link rel="alternate" href="https://3yearszhuang.github.io/3yearsZhuang/"/>
+  <link rel="self" href="https://3yearszhuang.github.io/3yearsZhuang/atom.xml"/>
+  <generator>MizukiCanFly v0.0.1</generator>
+    <entry>
+      <id>https://3yearszhuang.github.io/3yearsZhuang/posts/hello/</id>
+      <title type="text">你好呀，这里是庄某三岁</title>
+      <published>2026-12-23T00:00:00.000Z</published>
+      <updated>2026-12-23T00:00:00.000Z</updated>
+      <author><name>庄某三岁</name></author>
+      <link rel="alternate" href="https://3yearszhuang.github.io/3yearsZhuang/posts/hello/"/>
+      <summary type="text">前端、后端、桌面端都写。这里记录我做东西时遇到的问题和找到的答案。</summary>
+      <content type="html"><![CDATA[<p>平时主要写 <strong>TypeScript</strong>，我最喜欢 TS 了！！（哦，当然不是那个 TS）</p>
+<p>前端、后端、桌面端都写，属于是「全干工程师」了～</p>
+<p>哪怕是造轮子也好，做点自己喜欢的东西～</p>
+<section><h2>猫猫今天在哪儿？<a href="#猫猫今天在哪儿"><span>#</span></a></h2><p>有消息的时候，它从思隅的右下角探头。没消息的时候，大概又趴在 Z.Env 的终端上睡着了。</p><p>欢迎来 <a href="https://github.com/3yearsZhuang" target="_blank">GitHub</a> 找我聊天，也欢迎提 Issue 和 PR！✧(≖ ◡ ≖✿)</p></section>]]></content>
+    </entry>
+</feed>

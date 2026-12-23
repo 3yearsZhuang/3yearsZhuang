@@ -1,0 +1,7 @@
+[
+  {"id":"ts","name":"TypeScript","category":"frontend","icon":"logos:typescript-icon","description":"思隅、Z.Env 与博客"},
+  {"id":"vue","name":"Vue","category":"frontend","icon":"logos:vue","description":"思隅的桌面与网页界面"},
+  {"id":"rust","name":"Rust","category":"tools","icon":"logos:rust","description":"Z.Env 的本地环境管理"},
+  {"id":"python","name":"Python","category":"backend","icon":"logos:python","description":"博客构建、服务与自动化"},
+  {"id":"sqlite","name":"SQLite","category":"database","icon":"logos:sqlite","description":"思隅的本地数据存储"}
+]

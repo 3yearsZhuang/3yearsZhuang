@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /3yearsZhuang/_astro/
+Disallow: /3yearsZhuang/archive/?tag=
+Disallow: /3yearsZhuang/archive/?category=
+Disallow: /3yearsZhuang/archive/?uncategorized=
+
+Sitemap: https://3yearszhuang.github.io/3yearsZhuang/sitemap-index.xml

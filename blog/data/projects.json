@@ -1,0 +1,16 @@
+[
+  {
+    "id": "aervox", "title": "Aervox · 思隅", "category": "desktop",
+    "description": "陪你聊天、整理日记，记住你在意的小事。",
+    "image": "/3yearsZhuang/profile/aervox.svg", "status": "in-progress",
+    "techStack": ["TypeScript", "Vue", "Electron", "SQLite"],
+    "sourceCode": "https://github.com/3yearsZhuang/Aervox-harness"
+  },
+  {
+    "id": "zenv", "title": "Z.Env", "category": "desktop",
+    "description": "选个项目，看看本机还缺哪些开发工具。",
+    "image": "/3yearsZhuang/profile/zenv.svg", "status": "in-progress",
+    "techStack": ["TypeScript", "Rust", "Tauri"],
+    "sourceCode": "https://github.com/3yearsZhuang/Z.Env"
+  }
+]
