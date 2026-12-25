@@ -1,0 +1,29 @@
+name: Z.blog 登录验证
+run-name: Z.blog ${{ inputs.code }}
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "粘贴从博客管理页复制的校验码（仅限本人操作，切勿输入密码或令牌）"
+        type: string
+        required: true
+
+# A public, read-only confirmation. No checkout, credentials, artifacts or site changes.
+permissions: {}
+
+jobs:
+  confirm:
+    if: >-
+      github.repository == '3yearsZhuang/3yearsZhuang' &&
+      github.repository_id == '1398642120' && github.actor_id == '196403410' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: 核对登录标识
+        shell: bash
+        env:
+          CODE: ${{ inputs.code }}
+        run: |
+          [[ "$CODE" =~ ^ZB-[A-Za-z0-9_-]{22}$ ]]
+          echo '已确认。请回到刚才的博客管理页面。' >> "$GITHUB_STEP_SUMMARY"

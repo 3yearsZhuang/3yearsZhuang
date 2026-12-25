@@ -1,0 +1,1593 @@
+{
+  "version": 1,
+  "release": "initial",
+  "catalog": {
+    "posts": {
+      "label": "文章",
+      "single": false,
+      "fields": []
+    },
+    "dynamic": {
+      "label": "动态",
+      "single": false,
+      "fields": []
+    },
+    "pages": {
+      "label": "独立页面",
+      "single": false,
+      "fields": []
+    },
+    "diary": {
+      "label": "日记",
+      "single": false,
+      "fields": [
+        {
+          "name": "content",
+          "label": "今天发生了什么",
+          "type": "textarea",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "date",
+          "label": "日期",
+          "type": "date",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "mood",
+          "label": "心情",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "location",
+          "label": "地点",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "list",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "images",
+          "label": "照片",
+          "type": "images",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "friends": {
+      "label": "友链",
+      "single": false,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "siteurl",
+          "label": "网站地址",
+          "type": "link",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "imgurl",
+          "label": "头像",
+          "type": "image",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "desc",
+          "label": "介绍",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "list",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "weight",
+          "label": "排序权重",
+          "type": "number",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "projects": {
+      "label": "项目",
+      "single": false,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "image",
+          "label": "配图",
+          "type": "image",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "category",
+          "label": "类别",
+          "type": "select",
+          "required": true,
+          "options": [
+            "web",
+            "mobile",
+            "desktop",
+            "other"
+          ]
+        },
+        {
+          "name": "status",
+          "label": "状态",
+          "type": "select",
+          "required": true,
+          "options": [
+            "planned",
+            "in-progress",
+            "completed"
+          ]
+        },
+        {
+          "name": "techStack",
+          "label": "技术栈",
+          "type": "list",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "sourceCode",
+          "label": "代码地址",
+          "type": "link",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "liveDemo",
+          "label": "演示地址",
+          "type": "link",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "startDate",
+          "label": "开始日期",
+          "type": "date",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "featured",
+          "label": "重点展示",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "skills": {
+      "label": "技能",
+      "single": false,
+      "fields": [
+        {
+          "name": "name",
+          "label": "名称",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "icon",
+          "label": "图标",
+          "type": "icon",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "category",
+          "label": "类别",
+          "type": "select",
+          "required": true,
+          "options": [
+            "frontend",
+            "backend",
+            "database",
+            "tools",
+            "other"
+          ]
+        },
+        {
+          "name": "level",
+          "label": "熟练度",
+          "type": "select",
+          "required": false,
+          "options": [
+            "beginner",
+            "intermediate",
+            "advanced",
+            "expert"
+          ]
+        }
+      ]
+    },
+    "timeline": {
+      "label": "经历",
+      "single": false,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "type",
+          "label": "类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            "education",
+            "work",
+            "project",
+            "achievement"
+          ]
+        },
+        {
+          "name": "startDate",
+          "label": "开始日期",
+          "type": "date",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "endDate",
+          "label": "结束日期",
+          "type": "date",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "organization",
+          "label": "组织",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "position",
+          "label": "职位",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "location",
+          "label": "地点",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "skills",
+          "label": "技能",
+          "type": "list",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "achievements",
+          "label": "成果",
+          "type": "list",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "icon",
+          "label": "图标",
+          "type": "icon",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "featured",
+          "label": "重点展示",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "devices": {
+      "label": "设备",
+      "single": false,
+      "fields": [
+        {
+          "name": "name",
+          "label": "名称",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "brand",
+          "label": "品牌",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "image",
+          "label": "配图",
+          "type": "image",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "specs",
+          "label": "规格",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "link",
+          "label": "链接",
+          "type": "link",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "anime": {
+      "label": "追番",
+      "single": false,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "id",
+          "label": "TMDB 编号",
+          "type": "number",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "media_type",
+          "label": "类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            "tv",
+            "movie"
+          ]
+        },
+        {
+          "name": "vote_average",
+          "label": "评分（0–10）",
+          "type": "rating",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "poster_path",
+          "label": "TMDB 海报路径",
+          "type": "poster",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "release_date",
+          "label": "上映日期",
+          "type": "date",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "overview",
+          "label": "简介",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "gallery": {
+      "label": "相册",
+      "single": false,
+      "fields": [
+        {
+          "name": "name",
+          "label": "名称",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "date",
+          "label": "日期",
+          "type": "date",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "location",
+          "label": "地点",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "list",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "photos",
+          "label": "照片（首图为封面）",
+          "type": "images",
+          "required": true,
+          "options": []
+        }
+      ]
+    },
+    "bookmarks": {
+      "label": "书签",
+      "single": false,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "url",
+          "label": "网址",
+          "type": "link",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "group",
+          "label": "分组",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "desc",
+          "label": "简介",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "icon",
+          "label": "图标",
+          "type": "icon",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "weight",
+          "label": "排序权重",
+          "type": "number",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "navigation": {
+      "label": "导航栏",
+      "single": false,
+      "fields": [
+        {
+          "name": "name",
+          "label": "名称",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "url",
+          "label": "网址",
+          "type": "link",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "icon",
+          "label": "图标",
+          "type": "icon",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "parent",
+          "label": "父菜单标识",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "weight",
+          "label": "排序权重",
+          "type": "number",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "site": {
+      "label": "站点信息",
+      "single": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "subtitle",
+          "label": "副标题",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "startDate",
+          "label": "建站日期",
+          "type": "date",
+          "required": true,
+          "options": []
+        }
+      ]
+    },
+    "profile": {
+      "label": "个人资料",
+      "single": true,
+      "fields": [
+        {
+          "name": "name",
+          "label": "名称",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "bio",
+          "label": "个性签名",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "avatar",
+          "label": "头像",
+          "type": "image",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "github",
+          "label": "GitHub 地址",
+          "type": "link",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "social",
+          "label": "其他链接（每行填写名称与网址）",
+          "type": "links",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "announcement": {
+      "label": "公告",
+      "single": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "content",
+          "label": "公告内容",
+          "type": "textarea",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "text",
+          "label": "按钮文字",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "url",
+          "label": "按钮链接",
+          "type": "link",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "music": {
+      "label": "音乐",
+      "single": true,
+      "fields": [
+        {
+          "name": "playlist",
+          "label": "网易云歌单 ID",
+          "type": "playlist",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "lyrics",
+          "label": "歌词",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "navbar",
+          "label": "顶栏播放器",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "sidebar",
+          "label": "侧栏播放器",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "appearance": {
+      "label": "外观与横幅",
+      "single": true,
+      "fields": [
+        {
+          "name": "hue",
+          "label": "主题色相（0–360）",
+          "type": "hue",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "mode",
+          "label": "明暗",
+          "type": "select",
+          "required": true,
+          "options": [
+            "system",
+            "light",
+            "dark"
+          ]
+        },
+        {
+          "name": "border",
+          "label": "卡片边框",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "banners",
+          "label": "横幅轮播图",
+          "type": "images",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "background",
+          "label": "背景渐变起点",
+          "type": "color",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "radius",
+          "label": "卡片圆角（像素）",
+          "type": "radius",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "opacity",
+          "label": "卡片不透明度（%）",
+          "type": "opacity",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "sidebar": {
+      "label": "侧边栏",
+      "single": true,
+      "fields": [
+        {
+          "name": "position",
+          "label": "位置",
+          "type": "select",
+          "required": true,
+          "options": [
+            "left",
+            "right",
+            "both"
+          ]
+        },
+        {
+          "name": "left",
+          "label": "左侧组件 · 按排列顺序",
+          "type": "widgets",
+          "required": false,
+          "options": [
+            "profile",
+            "announcement",
+            "music",
+            "taxonomy",
+            "dynamic",
+            "siteInfo",
+            "calendar",
+            "sidebarToc"
+          ]
+        },
+        {
+          "name": "right",
+          "label": "右侧组件 · 按排列顺序",
+          "type": "widgets",
+          "required": false,
+          "options": [
+            "profile",
+            "announcement",
+            "music",
+            "taxonomy",
+            "dynamic",
+            "siteInfo",
+            "calendar",
+            "sidebarToc"
+          ]
+        }
+      ]
+    },
+    "mascot": {
+      "label": "看板娘",
+      "single": true,
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "显示看板娘",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "corner",
+          "label": "位置",
+          "type": "select",
+          "required": true,
+          "options": [
+            "bottom-left",
+            "bottom-right",
+            "top-left",
+            "top-right"
+          ]
+        },
+        {
+          "name": "width",
+          "label": "宽度（像素）",
+          "type": "width",
+          "required": true,
+          "options": []
+        }
+      ]
+    },
+    "footer": {
+      "label": "自定义页脚",
+      "single": true,
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "显示自定义页脚",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "text",
+          "label": "文字",
+          "type": "text",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "url",
+          "label": "链接",
+          "type": "link",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    "sections": {
+      "label": "功能页面",
+      "single": true,
+      "fields": [
+        {
+          "name": "friends",
+          "label": "友链",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "guestbook",
+          "label": "留言板",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "acgn",
+          "label": "追番",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "dynamic",
+          "label": "动态",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "booknav",
+          "label": "书签",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "timeline",
+          "label": "经历",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "skills",
+          "label": "技能",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "diary",
+          "label": "日记",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "devices",
+          "label": "设备",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "albums",
+          "label": "相册",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        },
+        {
+          "name": "projects",
+          "label": "项目",
+          "type": "toggle",
+          "required": false,
+          "options": []
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "path": "data/bookmarks/design-0.json",
+      "kind": "bookmarks",
+      "slug": "design-0",
+      "title": "Iconify",
+      "sha": "ab69f396d76ef235d08aa4cb65948248f3dd796e8f571394834d30c825aa289f",
+      "body": "{\n  \"title\": \"Iconify\",\n  \"url\": \"https://icon-sets.iconify.design\",\n  \"desc\": \"海量开源图标集合搜索\",\n  \"weight\": 10,\n  \"group\": \"设计\"\n}\n",
+      "deleted": false,
+      "live": "ab69f396d76ef235d08aa4cb65948248f3dd796e8f571394834d30c825aa289f",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/design-1.json",
+      "kind": "bookmarks",
+      "slug": "design-1",
+      "title": "iconfont",
+      "sha": "2a8871d496468550c5184f2aa8f248f24deee035d852ab99c9b4ccf061942c0b",
+      "body": "{\n  \"title\": \"iconfont\",\n  \"url\": \"https://www.iconfont.cn\",\n  \"desc\": \"阿里巴巴矢量图标库\",\n  \"weight\": 9,\n  \"group\": \"设计\"\n}\n",
+      "deleted": false,
+      "live": "2a8871d496468550c5184f2aa8f248f24deee035d852ab99c9b4ccf061942c0b",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/dev-0.json",
+      "kind": "bookmarks",
+      "slug": "dev-0",
+      "title": "GitHub",
+      "sha": "b57268221876059e48f30f680eb9d83105727e766bb245b9101d2666eaae6a8f",
+      "body": "{\n  \"title\": \"GitHub\",\n  \"url\": \"https://github.com\",\n  \"desc\": \"全球最大的代码托管平台\",\n  \"icon\": \"fa7-brands:github\",\n  \"weight\": 10,\n  \"group\": \"开发\"\n}\n",
+      "deleted": false,
+      "live": "b57268221876059e48f30f680eb9d83105727e766bb245b9101d2666eaae6a8f",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/dev-1.json",
+      "kind": "bookmarks",
+      "slug": "dev-1",
+      "title": "MDN Web Docs",
+      "sha": "d87f3c172766c32e6fe8ec1d97b980de4d0cf2786f7d71ad6ddb749adedf2e5c",
+      "body": "{\n  \"title\": \"MDN Web Docs\",\n  \"url\": \"https://developer.mozilla.org\",\n  \"desc\": \"最权威的 Web 技术文档\",\n  \"weight\": 9,\n  \"group\": \"开发\"\n}\n",
+      "deleted": false,
+      "live": "d87f3c172766c32e6fe8ec1d97b980de4d0cf2786f7d71ad6ddb749adedf2e5c",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/dev-2.json",
+      "kind": "bookmarks",
+      "slug": "dev-2",
+      "title": "Astro",
+      "sha": "a82655dbe9b70adaebf65fe7f7b8276433802d861badd43dc9cade909d90b448",
+      "body": "{\n  \"title\": \"Astro\",\n  \"url\": \"https://astro.build\",\n  \"desc\": \"内容驱动型网站的 Web 框架\",\n  \"weight\": 8,\n  \"group\": \"开发\"\n}\n",
+      "deleted": false,
+      "live": "a82655dbe9b70adaebf65fe7f7b8276433802d861badd43dc9cade909d90b448",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/dev-3.json",
+      "kind": "bookmarks",
+      "slug": "dev-3",
+      "title": "Svelte",
+      "sha": "1752024e45d410205dbd0c632b70859f5aa91afbcddd350a76f7ffd2c47aa2ad",
+      "body": "{\n  \"title\": \"Svelte\",\n  \"url\": \"https://svelte.dev\",\n  \"desc\": \"把组件编译成高效原生 JS 的框架\",\n  \"weight\": 7,\n  \"group\": \"开发\"\n}\n",
+      "deleted": false,
+      "live": "1752024e45d410205dbd0c632b70859f5aa91afbcddd350a76f7ffd2c47aa2ad",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/dev-4.json",
+      "kind": "bookmarks",
+      "slug": "dev-4",
+      "title": "Tailwind CSS",
+      "sha": "73f3ae9f682c05486ff4cac70d7be643053ab0cc8643445496e5eea86b6862c4",
+      "body": "{\n  \"title\": \"Tailwind CSS\",\n  \"url\": \"https://tailwindcss.com\",\n  \"desc\": \"一个功能强大且灵活的 CSS 框架\",\n  \"weight\": 6,\n  \"group\": \"开发\"\n}\n",
+      "deleted": false,
+      "live": "73f3ae9f682c05486ff4cac70d7be643053ab0cc8643445496e5eea86b6862c4",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/opensource-0.json",
+      "kind": "bookmarks",
+      "slug": "opensource-0",
+      "title": "Firefly",
+      "sha": "d4ec336cf38e0e27da5d162ad4dbb56f48f7660481cb75f25cc9903a440453a6",
+      "body": "{\n  \"title\": \"Firefly\",\n  \"url\": \"https://github.com/CuteLeaf/Firefly\",\n  \"desc\": \"清晰美观的 Astro 个人博客主题模板\",\n  \"icon\": \"material-symbols:star-rounded\",\n  \"weight\": 10,\n  \"group\": \"项目\"\n}\n",
+      "deleted": false,
+      "live": "d4ec336cf38e0e27da5d162ad4dbb56f48f7660481cb75f25cc9903a440453a6",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/resources-0.json",
+      "kind": "bookmarks",
+      "slug": "resources-0",
+      "title": "Firefly Docs",
+      "sha": "545c2582481670c1a798e2ae38fba0947e27c117d0c863496e6e855aa9b1948d",
+      "body": "{\n  \"title\": \"Firefly Docs\",\n  \"url\": \"https://docs-firefly.cuteleaf.cn\",\n  \"desc\": \"Firefly 主题模板文档\",\n  \"icon\": \"material-symbols:menu-book\",\n  \"weight\": 10,\n  \"group\": \"资源\"\n}\n",
+      "deleted": false,
+      "live": "545c2582481670c1a798e2ae38fba0947e27c117d0c863496e6e855aa9b1948d",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/resources-1.json",
+      "kind": "bookmarks",
+      "slug": "resources-1",
+      "title": "3yearsZhuang",
+      "sha": "04788c5c3e0253ccbb3ea829b948ee98f794f52381a517b7b0076814c075124e",
+      "body": "{\n  \"title\": \"3yearsZhuang\",\n  \"url\": \"https://3yearszhuang.github.io/3yearsZhuang/\",\n  \"desc\": \"庄某三岁的个人博客，写开发、算法和日常。\",\n  \"weight\": 9,\n  \"group\": \"资源\"\n}\n",
+      "deleted": false,
+      "live": "04788c5c3e0253ccbb3ea829b948ee98f794f52381a517b7b0076814c075124e",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/tools-0.json",
+      "kind": "bookmarks",
+      "slug": "tools-0",
+      "title": "TinyPNG",
+      "sha": "235e10a3737c81ea260c70566c68b08c949238fbe184fcb273b5726fd3504bff",
+      "body": "{\n  \"title\": \"TinyPNG\",\n  \"url\": \"https://tinypng.com\",\n  \"desc\": \"在线压缩 PNG / JPEG 图片\",\n  \"weight\": 10,\n  \"group\": \"工具\"\n}\n",
+      "deleted": false,
+      "live": "235e10a3737c81ea260c70566c68b08c949238fbe184fcb273b5726fd3504bff",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/tools-1.json",
+      "kind": "bookmarks",
+      "slug": "tools-1",
+      "title": "Squoosh",
+      "sha": "acd1de7f591f456cd96f77018ee88f8f5d4a2ebd60dccc88a6c3d2cff2e159be",
+      "body": "{\n  \"title\": \"Squoosh\",\n  \"url\": \"https://squoosh.app\",\n  \"desc\": \"Google 出品的图片压缩与格式转换\",\n  \"weight\": 9,\n  \"group\": \"工具\"\n}\n",
+      "deleted": false,
+      "live": "acd1de7f591f456cd96f77018ee88f8f5d4a2ebd60dccc88a6c3d2cff2e159be",
+      "fixed": false
+    },
+    {
+      "path": "data/bookmarks/tools-2.json",
+      "kind": "bookmarks",
+      "slug": "tools-2",
+      "title": "Carbon",
+      "sha": "db7c65676b9184059f7b0d91342a61a96f4cb1f10f4cef38c66fc57ae033aa18",
+      "body": "{\n  \"title\": \"Carbon\",\n  \"url\": \"https://carbon.now.sh\",\n  \"desc\": \"把代码片段生成漂亮的图片\",\n  \"weight\": 8,\n  \"group\": \"工具\"\n}\n",
+      "deleted": false,
+      "live": "db7c65676b9184059f7b0d91342a61a96f4cb1f10f4cef38c66fc57ae033aa18",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/discover-0.json",
+      "kind": "navigation",
+      "slug": "discover-0",
+      "title": "相册",
+      "sha": "8710c089cbb1ed088ade17f729d67e9ff7bbb0b062eee2a350420a7f915acbd0",
+      "body": "{\n  \"name\": \"相册\",\n  \"url\": \"/albums/\",\n  \"parent\": \"discover\",\n  \"weight\": 100\n}\n",
+      "deleted": false,
+      "live": "8710c089cbb1ed088ade17f729d67e9ff7bbb0b062eee2a350420a7f915acbd0",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/discover-1.json",
+      "kind": "navigation",
+      "slug": "discover-1",
+      "title": "二次元",
+      "sha": "88421718cebeefdde6e0ce5ef5643dbccea287e9243a8388adb3a843c7e3f144",
+      "body": "{\n  \"name\": \"二次元\",\n  \"url\": \"/acgn/\",\n  \"parent\": \"discover\",\n  \"weight\": 90\n}\n",
+      "deleted": false,
+      "live": "88421718cebeefdde6e0ce5ef5643dbccea287e9243a8388adb3a843c7e3f144",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/discover-2.json",
+      "kind": "navigation",
+      "slug": "discover-2",
+      "title": "友链",
+      "sha": "8d67686917a73e830404a76fa4b5ab6ac701e635d7ce62d1ccddfe9f322a1200",
+      "body": "{\n  \"name\": \"友链\",\n  \"url\": \"/friends/\",\n  \"parent\": \"discover\",\n  \"weight\": 80\n}\n",
+      "deleted": false,
+      "live": "8d67686917a73e830404a76fa4b5ab6ac701e635d7ce62d1ccddfe9f322a1200",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/discover-3.json",
+      "kind": "navigation",
+      "slug": "discover-3",
+      "title": "留言板",
+      "sha": "cb8ffac2abb734a455341d8dbe9d0520142ccdb097d1b87b52b95235677892db",
+      "body": "{\n  \"name\": \"留言板\",\n  \"url\": \"/guestbook/\",\n  \"parent\": \"discover\",\n  \"weight\": 70\n}\n",
+      "deleted": false,
+      "live": "cb8ffac2abb734a455341d8dbe9d0520142ccdb097d1b87b52b95235677892db",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/discover-4.json",
+      "kind": "navigation",
+      "slug": "discover-4",
+      "title": "书签导航",
+      "sha": "4847dd2a2c830a20f4408444db9928dcb2a54b0f0ebe39547406b5e6a83e6227",
+      "body": "{\n  \"name\": \"书签导航\",\n  \"url\": \"/booknav/\",\n  \"parent\": \"discover\",\n  \"weight\": 60\n}\n",
+      "deleted": false,
+      "live": "4847dd2a2c830a20f4408444db9928dcb2a54b0f0ebe39547406b5e6a83e6227",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/discover.json",
+      "kind": "navigation",
+      "slug": "discover",
+      "title": "发现",
+      "sha": "bb90572ffbd50ee8a09297d65d1f2b22253eb04abf7b8cbe0736cfdc85d1f176",
+      "body": "{\n  \"name\": \"发现\",\n  \"url\": \"#\",\n  \"icon\": \"material-symbols:explore\",\n  \"weight\": 70\n}\n",
+      "deleted": false,
+      "live": "bb90572ffbd50ee8a09297d65d1f2b22253eb04abf7b8cbe0736cfdc85d1f176",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/home.json",
+      "kind": "navigation",
+      "slug": "home",
+      "title": "首页",
+      "sha": "845db276b763388902d3e08f69e60d28f1c8b0a81e590ced2dfb6185c986ecdf",
+      "body": "{\n  \"name\": \"首页\",\n  \"url\": \"/\",\n  \"icon\": \"material-symbols:home\",\n  \"weight\": 100\n}\n",
+      "deleted": false,
+      "live": "845db276b763388902d3e08f69e60d28f1c8b0a81e590ced2dfb6185c986ecdf",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me-0.json",
+      "kind": "navigation",
+      "slug": "me-0",
+      "title": "关于我",
+      "sha": "2f716957b0e25d6289669d5de04890530233ae39cc8e833952b26f7c6e528e67",
+      "body": "{\n  \"name\": \"关于我\",\n  \"url\": \"/about/\",\n  \"parent\": \"me\",\n  \"weight\": 100\n}\n",
+      "deleted": false,
+      "live": "2f716957b0e25d6289669d5de04890530233ae39cc8e833952b26f7c6e528e67",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me-1.json",
+      "kind": "navigation",
+      "slug": "me-1",
+      "title": "时间线",
+      "sha": "46882fecc9a4aa5795e20b5521c8b55ddc716534589e781986f1e8a549ac84d7",
+      "body": "{\n  \"name\": \"时间线\",\n  \"url\": \"/timeline/\",\n  \"parent\": \"me\",\n  \"weight\": 90\n}\n",
+      "deleted": false,
+      "live": "46882fecc9a4aa5795e20b5521c8b55ddc716534589e781986f1e8a549ac84d7",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me-2.json",
+      "kind": "navigation",
+      "slug": "me-2",
+      "title": "技能",
+      "sha": "720b0d4da2468ff72f2b6cb77c31966fe2999466b4d8ca61fdfbe7270ce9c2ed",
+      "body": "{\n  \"name\": \"技能\",\n  \"url\": \"/skills/\",\n  \"parent\": \"me\",\n  \"weight\": 80\n}\n",
+      "deleted": false,
+      "live": "720b0d4da2468ff72f2b6cb77c31966fe2999466b4d8ca61fdfbe7270ce9c2ed",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me-3.json",
+      "kind": "navigation",
+      "slug": "me-3",
+      "title": "设备",
+      "sha": "e45a6889e118238698fb898c262f96958cf3a2c0ded79ccbc3b9c3faf53f6980",
+      "body": "{\n  \"name\": \"设备\",\n  \"url\": \"/devices/\",\n  \"parent\": \"me\",\n  \"weight\": 70\n}\n",
+      "deleted": false,
+      "live": "e45a6889e118238698fb898c262f96958cf3a2c0ded79ccbc3b9c3faf53f6980",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me-4.json",
+      "kind": "navigation",
+      "slug": "me-4",
+      "title": "项目",
+      "sha": "624b3c89d798843570b85a1b724013063d2fb5e36f18ef0147c2565118327bd4",
+      "body": "{\n  \"name\": \"项目\",\n  \"url\": \"/projects/\",\n  \"parent\": \"me\",\n  \"weight\": 60\n}\n",
+      "deleted": false,
+      "live": "624b3c89d798843570b85a1b724013063d2fb5e36f18ef0147c2565118327bd4",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me-5.json",
+      "kind": "navigation",
+      "slug": "me-5",
+      "title": "GitHub",
+      "sha": "3a8eb3cfa569c3de2f5c0f90ced95d9858e5449913eeac4b7195a0e7302b3d14",
+      "body": "{\n  \"name\": \"GitHub\",\n  \"url\": \"https://github.com/3yearsZhuang\",\n  \"icon\": \"fa7-brands:github\",\n  \"parent\": \"me\",\n  \"weight\": 50\n}\n",
+      "deleted": false,
+      "live": "3a8eb3cfa569c3de2f5c0f90ced95d9858e5449913eeac4b7195a0e7302b3d14",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/me.json",
+      "kind": "navigation",
+      "slug": "me",
+      "title": "我的",
+      "sha": "a915ca994baf9a28e0427458b57878f4eab538eeffe7c932c102b884346548bc",
+      "body": "{\n  \"name\": \"我的\",\n  \"url\": \"#\",\n  \"icon\": \"material-symbols:person\",\n  \"weight\": 60\n}\n",
+      "deleted": false,
+      "live": "a915ca994baf9a28e0427458b57878f4eab538eeffe7c932c102b884346548bc",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/music.json",
+      "kind": "navigation",
+      "slug": "music",
+      "title": "音乐",
+      "sha": "e8fb0c5a34c3b3f4aaed60088630915e5a0e4e3c615e1f6ec2ec0aedf91f97b9",
+      "body": "{\n  \"name\": \"音乐\",\n  \"url\": \"/music/\",\n  \"icon\": \"material-symbols:music-note\",\n  \"weight\": 80\n}\n",
+      "deleted": false,
+      "live": "e8fb0c5a34c3b3f4aaed60088630915e5a0e4e3c615e1f6ec2ec0aedf91f97b9",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/posts-0.json",
+      "kind": "navigation",
+      "slug": "posts-0",
+      "title": "归档",
+      "sha": "a55d12ca98a25df3ef88aadb5d4485494395834c8c25a44d7cc61286d8cca13e",
+      "body": "{\n  \"name\": \"归档\",\n  \"url\": \"/archive/\",\n  \"parent\": \"posts\",\n  \"weight\": 100\n}\n",
+      "deleted": false,
+      "live": "a55d12ca98a25df3ef88aadb5d4485494395834c8c25a44d7cc61286d8cca13e",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/posts-1.json",
+      "kind": "navigation",
+      "slug": "posts-1",
+      "title": "分类",
+      "sha": "ad93274ad09b06de38f91f70264cf324d8394ed9ab83fe3c6b886132ac47712b",
+      "body": "{\n  \"name\": \"分类\",\n  \"url\": \"/categories/\",\n  \"parent\": \"posts\",\n  \"weight\": 90\n}\n",
+      "deleted": false,
+      "live": "ad93274ad09b06de38f91f70264cf324d8394ed9ab83fe3c6b886132ac47712b",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/posts-2.json",
+      "kind": "navigation",
+      "slug": "posts-2",
+      "title": "标签",
+      "sha": "7b2e8164a1d215f6d732f1b6c62b84c423cf9ecec1382c67a86d39c82353f7ef",
+      "body": "{\n  \"name\": \"标签\",\n  \"url\": \"/tags/\",\n  \"parent\": \"posts\",\n  \"weight\": 80\n}\n",
+      "deleted": false,
+      "live": "7b2e8164a1d215f6d732f1b6c62b84c423cf9ecec1382c67a86d39c82353f7ef",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/posts-3.json",
+      "kind": "navigation",
+      "slug": "posts-3",
+      "title": "动态",
+      "sha": "45f7022bce61e6c0284b88096968d1f66efa3ce2f3edc7c210bfe2a687934c4f",
+      "body": "{\n  \"name\": \"动态\",\n  \"url\": \"/dynamic/\",\n  \"parent\": \"posts\",\n  \"weight\": 70\n}\n",
+      "deleted": false,
+      "live": "45f7022bce61e6c0284b88096968d1f66efa3ce2f3edc7c210bfe2a687934c4f",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/posts-4.json",
+      "kind": "navigation",
+      "slug": "posts-4",
+      "title": "日记",
+      "sha": "f129ff872fe3dbd1b9d11507a2398b5781ae866437e0aebb5930e42d3a9f9a7e",
+      "body": "{\n  \"name\": \"日记\",\n  \"url\": \"/diary/\",\n  \"parent\": \"posts\",\n  \"weight\": 60\n}\n",
+      "deleted": false,
+      "live": "f129ff872fe3dbd1b9d11507a2398b5781ae866437e0aebb5930e42d3a9f9a7e",
+      "fixed": false
+    },
+    {
+      "path": "data/navigation/posts.json",
+      "kind": "navigation",
+      "slug": "posts",
+      "title": "文章",
+      "sha": "9a1dde34e5c06e70ea971eb5d4d01db4258ace0bc1cb31aa0f5cefa8ff90ab86",
+      "body": "{\n  \"name\": \"文章\",\n  \"url\": \"#\",\n  \"icon\": \"material-symbols:article\",\n  \"weight\": 90\n}\n",
+      "deleted": false,
+      "live": "9a1dde34e5c06e70ea971eb5d4d01db4258ace0bc1cb31aa0f5cefa8ff90ab86",
+      "fixed": false
+    },
+    {
+      "path": "data/projects/aervox.json",
+      "kind": "projects",
+      "slug": "aervox",
+      "title": "Aervox · 思隅",
+      "sha": "3113c4c53b853583ba0eabc8031fe917ff57524d59a8dfd5b8faad820c4b8ddf",
+      "body": "{\n  \"title\": \"Aervox · 思隅\",\n  \"category\": \"desktop\",\n  \"description\": \"陪你聊天、整理日记，记住你在意的小事。\",\n  \"image\": \"/3yearsZhuang/profile/aervox.svg\",\n  \"status\": \"in-progress\",\n  \"techStack\": [\n    \"TypeScript\",\n    \"Vue\",\n    \"Electron\",\n    \"SQLite\"\n  ],\n  \"sourceCode\": \"https://github.com/3yearsZhuang/Aervox-harness\"\n}\n",
+      "deleted": false,
+      "live": "3113c4c53b853583ba0eabc8031fe917ff57524d59a8dfd5b8faad820c4b8ddf",
+      "fixed": false
+    },
+    {
+      "path": "data/projects/zenv.json",
+      "kind": "projects",
+      "slug": "zenv",
+      "title": "Z.Env",
+      "sha": "cb4569b72dbbea7fc8805805c8e357a4d959d779dfd111e12a78d73dfa69348b",
+      "body": "{\n  \"title\": \"Z.Env\",\n  \"category\": \"desktop\",\n  \"description\": \"选个项目，看看本机还缺哪些开发工具。\",\n  \"image\": \"/3yearsZhuang/profile/zenv.svg\",\n  \"status\": \"in-progress\",\n  \"techStack\": [\n    \"TypeScript\",\n    \"Rust\",\n    \"Tauri\"\n  ],\n  \"sourceCode\": \"https://github.com/3yearsZhuang/Z.Env\"\n}\n",
+      "deleted": false,
+      "live": "cb4569b72dbbea7fc8805805c8e357a4d959d779dfd111e12a78d73dfa69348b",
+      "fixed": false
+    },
+    {
+      "path": "data/skills/python.json",
+      "kind": "skills",
+      "slug": "python",
+      "title": "Python",
+      "sha": "8836e3f857604cf6185edd01e89b178e9c24892658c8bd2234037786a775614e",
+      "body": "{\n  \"name\": \"Python\",\n  \"category\": \"backend\",\n  \"icon\": \"logos:python\",\n  \"description\": \"博客构建、服务与自动化\"\n}\n",
+      "deleted": false,
+      "live": "8836e3f857604cf6185edd01e89b178e9c24892658c8bd2234037786a775614e",
+      "fixed": false
+    },
+    {
+      "path": "data/skills/rust.json",
+      "kind": "skills",
+      "slug": "rust",
+      "title": "Rust",
+      "sha": "6cbea7dcf9e208e787288d3193b04902457dc44fb3fd0d06d54c3baf1e7a59c8",
+      "body": "{\n  \"name\": \"Rust\",\n  \"category\": \"tools\",\n  \"icon\": \"logos:rust\",\n  \"description\": \"Z.Env 的本地环境管理\"\n}\n",
+      "deleted": false,
+      "live": "6cbea7dcf9e208e787288d3193b04902457dc44fb3fd0d06d54c3baf1e7a59c8",
+      "fixed": false
+    },
+    {
+      "path": "data/skills/sqlite.json",
+      "kind": "skills",
+      "slug": "sqlite",
+      "title": "SQLite",
+      "sha": "b949d15111c59d4291a65da64d0b798231606bbac212491f2c230d6674b35ef9",
+      "body": "{\n  \"name\": \"SQLite\",\n  \"category\": \"database\",\n  \"icon\": \"logos:sqlite\",\n  \"description\": \"思隅的本地数据存储\"\n}\n",
+      "deleted": false,
+      "live": "b949d15111c59d4291a65da64d0b798231606bbac212491f2c230d6674b35ef9",
+      "fixed": false
+    },
+    {
+      "path": "data/skills/ts.json",
+      "kind": "skills",
+      "slug": "ts",
+      "title": "TypeScript",
+      "sha": "93a72aa4af08dfc17d9cedb45152a6fdc8671e20c2607b4290a80a3e77a1d658",
+      "body": "{\n  \"name\": \"TypeScript\",\n  \"category\": \"frontend\",\n  \"icon\": \"logos:typescript-icon\",\n  \"description\": \"思隅、Z.Env 与博客\"\n}\n",
+      "deleted": false,
+      "live": "93a72aa4af08dfc17d9cedb45152a6fdc8671e20c2607b4290a80a3e77a1d658",
+      "fixed": false
+    },
+    {
+      "path": "data/skills/vue.json",
+      "kind": "skills",
+      "slug": "vue",
+      "title": "Vue",
+      "sha": "63bfdafe10549d4d1963904b13b41249bbc4333eb1f18cdd62480663730dc17b",
+      "body": "{\n  \"name\": \"Vue\",\n  \"category\": \"frontend\",\n  \"icon\": \"logos:vue\",\n  \"description\": \"思隅的桌面与网页界面\"\n}\n",
+      "deleted": false,
+      "live": "63bfdafe10549d4d1963904b13b41249bbc4333eb1f18cdd62480663730dc17b",
+      "fixed": false
+    },
+    {
+      "path": "dynamic/2026-12-23.md",
+      "kind": "dynamic",
+      "slug": "2026-12-23",
+      "title": "博客的音乐空间回来了。点开播放器，再切换到文章页，音乐会接着放。",
+      "sha": "4985a576beb14a2b739aaaec7a7bcdd5e58a989b37308d3547575c1b76de3336",
+      "body": "---\npublished: 2026-12-23\n---\n\n博客的音乐空间回来了。点开播放器，再切换到文章页，音乐会接着放。\n",
+      "deleted": false,
+      "live": "4985a576beb14a2b739aaaec7a7bcdd5e58a989b37308d3547575c1b76de3336",
+      "fixed": false
+    },
+    {
+      "path": "pages/about.md",
+      "kind": "pages",
+      "slug": "about",
+      "title": "关于我",
+      "sha": "dbb11d93a0f197bd9810ecf58a8ef0ee0b83fd74b30f297ca53c86c2d9f73138",
+      "body": "# 你好呀，这里是庄某三岁\n\n平时主要写 **TypeScript**，前端、后端、桌面端都写。\n\n哪怕是造轮子也好，做点自己喜欢的东西～\n\n[GitHub · 3yearsZhuang](https://github.com/3yearsZhuang)\n",
+      "deleted": false,
+      "live": "dbb11d93a0f197bd9810ecf58a8ef0ee0b83fd74b30f297ca53c86c2d9f73138",
+      "fixed": true
+    },
+    {
+      "path": "pages/friends.md",
+      "kind": "pages",
+      "slug": "friends",
+      "title": "友链说明",
+      "sha": "ec8eccd2594931b2a416db190861b855c142581c926b8a9f31024bac95dea35d",
+      "body": "---\ntitle: 友情链接\ndescription: 友情链接\n---\n\n\n",
+      "deleted": false,
+      "live": "ec8eccd2594931b2a416db190861b855c142581c926b8a9f31024bac95dea35d",
+      "fixed": true
+    },
+    {
+      "path": "pages/guestbook.md",
+      "kind": "pages",
+      "slug": "guestbook",
+      "title": "留言板",
+      "sha": "7982948d07e5a7fce850fa7013ff7a5695669c2ba06635f25af9598335f8033a",
+      "body": "---\ntitle: 留言板\ndescription: 欢迎交流\n---\n\n欢迎来 [GitHub](https://github.com/3yearsZhuang/3yearsZhuang/issues) 和我聊聊，或分享你对这个博客的建议。\n",
+      "deleted": false,
+      "live": "7982948d07e5a7fce850fa7013ff7a5695669c2ba06635f25af9598335f8033a",
+      "fixed": true
+    },
+    {
+      "path": "posts/hello.md",
+      "kind": "posts",
+      "slug": "hello",
+      "title": "你好呀，这里是庄某三岁",
+      "sha": "2922c1264587e5903420c66d4ae1899514b9509c06dd74dc68985b6ce3be34f6",
+      "body": "---\ntitle: 你好呀，这里是庄某三岁\npublished: 2026-12-23\ndescription: 前端、后端、桌面端都写。这里记录我做东西时遇到的问题和找到的答案。\ncategory: 随笔\ntags:\n- 博客\n- TypeScript\n---\n\n平时主要写 **TypeScript**，我最喜欢 TS 了！！（哦，当然不是那个 TS）\n\n前端、后端、桌面端都写，属于是「全干工程师」了～\n\n哪怕是造轮子也好，做点自己喜欢的东西～\n\n## 猫猫今天在哪儿？\n\n有消息的时候，它从思隅的右下角探头。没消息的时候，大概又趴在 Z.Env 的终端上睡着了。\n\n欢迎来 [GitHub](https://github.com/3yearsZhuang) 找我聊天，也欢迎提 Issue 和 PR！✧(≖ ◡ ≖✿)\n",
+      "deleted": false,
+      "live": "2922c1264587e5903420c66d4ae1899514b9509c06dd74dc68985b6ce3be34f6",
+      "fixed": false
+    },
+    {
+      "path": "settings/announcement.json",
+      "kind": "announcement",
+      "slug": "announcement",
+      "title": "公告",
+      "sha": "49820c1d3e47328a1b1523e57e31d7c0c08cec5ebb621a9f66b510a0f2f282fb",
+      "body": "{\n  \"title\": \"音乐空间\",\n  \"content\": \"点开播放器，选一首歌。读文章时，音乐也会继续播放。\",\n  \"text\": \"打开音乐空间\",\n  \"url\": \"/music/\"\n}\n",
+      "deleted": false,
+      "live": "49820c1d3e47328a1b1523e57e31d7c0c08cec5ebb621a9f66b510a0f2f282fb",
+      "fixed": true
+    },
+    {
+      "path": "settings/appearance.json",
+      "kind": "appearance",
+      "slug": "appearance",
+      "title": "外观与横幅",
+      "sha": "8d96fc29e12eab197ebce195175935f89a217557fd594e1750380290e4df520b",
+      "body": "{\n  \"hue\": 339,\n  \"mode\": \"system\",\n  \"border\": false\n}\n",
+      "deleted": false,
+      "live": "8d96fc29e12eab197ebce195175935f89a217557fd594e1750380290e4df520b",
+      "fixed": true
+    },
+    {
+      "path": "settings/footer.json",
+      "kind": "footer",
+      "slug": "footer",
+      "title": "自定义页脚",
+      "sha": "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50",
+      "body": "{\n  \"enabled\": false\n}\n",
+      "deleted": false,
+      "live": "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50",
+      "fixed": true
+    },
+    {
+      "path": "settings/mascot.json",
+      "kind": "mascot",
+      "slug": "mascot",
+      "title": "看板娘",
+      "sha": "95bef7b78cd6a6fc26ae99e1abb1fab3a88bbf0d91b5e84c1a4040428bd83a9c",
+      "body": "{\n  \"enabled\": true,\n  \"corner\": \"bottom-left\",\n  \"width\": 135\n}\n",
+      "deleted": false,
+      "live": "95bef7b78cd6a6fc26ae99e1abb1fab3a88bbf0d91b5e84c1a4040428bd83a9c",
+      "fixed": true
+    },
+    {
+      "path": "settings/music.json",
+      "kind": "music",
+      "slug": "music",
+      "title": "音乐",
+      "sha": "75a1e188b9464bab6ea6df38d137cf4cf97645ff073d328d1f9951630cb90dde",
+      "body": "{\n  \"playlist\": \"18288086596\",\n  \"lyrics\": true,\n  \"navbar\": true,\n  \"sidebar\": true\n}\n",
+      "deleted": false,
+      "live": "75a1e188b9464bab6ea6df38d137cf4cf97645ff073d328d1f9951630cb90dde",
+      "fixed": true
+    },
+    {
+      "path": "settings/profile.json",
+      "kind": "profile",
+      "slug": "profile",
+      "title": "个人资料",
+      "sha": "a59dbf4e354762e74e724088610dc8ea43fe381d3ce7679a9a3298847cee014c",
+      "body": "{\n  \"name\": \"庄某三岁\",\n  \"bio\": \"与其远望星空，不如让自己也成为其中的一颗星。\",\n  \"github\": \"https://github.com/3yearsZhuang\"\n}\n",
+      "deleted": false,
+      "live": "a59dbf4e354762e74e724088610dc8ea43fe381d3ce7679a9a3298847cee014c",
+      "fixed": true
+    },
+    {
+      "path": "settings/sections.json",
+      "kind": "sections",
+      "slug": "sections",
+      "title": "功能页面",
+      "sha": "baedf3c2a3969e289c6de3587438ae783edf7c34f3e8748422689c6ac369919f",
+      "body": "{\n  \"friends\": true,\n  \"guestbook\": true,\n  \"acgn\": true,\n  \"dynamic\": true,\n  \"booknav\": true,\n  \"timeline\": true,\n  \"skills\": true,\n  \"diary\": true,\n  \"devices\": true,\n  \"albums\": true,\n  \"projects\": true\n}\n",
+      "deleted": false,
+      "live": "baedf3c2a3969e289c6de3587438ae783edf7c34f3e8748422689c6ac369919f",
+      "fixed": true
+    },
+    {
+      "path": "settings/sidebar.json",
+      "kind": "sidebar",
+      "slug": "sidebar",
+      "title": "侧边栏",
+      "sha": "e0007e896ce40c4ec1f6dceb4ac97de6e415a49f1e886496e3415d65bed48850",
+      "body": "{\n  \"position\": \"both\",\n  \"left\": [\n    \"profile\",\n    \"announcement\",\n    \"music\",\n    \"taxonomy\"\n  ],\n  \"right\": [\n    \"dynamic\",\n    \"siteInfo\",\n    \"calendar\",\n    \"sidebarToc\"\n  ]\n}\n",
+      "deleted": false,
+      "live": "e0007e896ce40c4ec1f6dceb4ac97de6e415a49f1e886496e3415d65bed48850",
+      "fixed": true
+    },
+    {
+      "path": "settings/site.json",
+      "kind": "site",
+      "slug": "site",
+      "title": "站点信息",
+      "sha": "3067a16bd38bd4feb5ae261076dde30a665afffabdbf184e292309f90dac6e87",
+      "body": "{\n  \"title\": \"3yearsZhuang\",\n  \"subtitle\": \"庄某三岁的博客\",\n  \"description\": \"庄某三岁的个人博客，写开发、算法和日常。\",\n  \"startDate\": \"2026-12-23\"\n}\n",
+      "deleted": false,
+      "live": "3067a16bd38bd4feb5ae261076dde30a665afffabdbf184e292309f90dac6e87",
+      "fixed": true
+    }
+  ],
+  "images": []
+}
