@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com/repos/3yearsZhuang/3yearsZhuang/actions/; font-src 'self' data:; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com/user https://api.github.com/repositories/1511021653 https://api.github.com/repos/3yearsZhuang/; font-src 'self' data:; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="/3yearsZhuang/admin/assets/cat-DphuGLBm.svg" type="image/svg+xml">
     <title>验证 GitHub 账号 · Z.blog</title>
-    <script type="module" crossorigin src="/3yearsZhuang/admin/assets/github-BWJeilxN.js"></script>
-    <link rel="stylesheet" crossorigin href="/3yearsZhuang/admin/assets/github-CRcN9QuE.css">
+    <script type="module" crossorigin src="/3yearsZhuang/admin/assets/github-DhkRvL1_.js"></script>
+    <link rel="stylesheet" crossorigin href="/3yearsZhuang/admin/assets/github--AViHjbK.css">
   </head>
   <body>
     <main id="entry">
@@ -31,10 +31,32 @@
         </div>
         <div class="gate-form">
           <header>
-            <div class="gate-tag">浏览器版</div>
+            <div class="gate-tag">GitHub Pages</div>
             <h1>验证 GitHub 账号</h1>
             <p>请用站主账号 <b>3yearsZhuang</b> 确认。</p>
           </header>
+          <nav class="gate-choice" aria-label="编辑方式">
+            <button type="button" id="cloud-mode" aria-pressed="true" disabled>云端编辑</button>
+            <button type="button" id="local-mode" aria-pressed="false" disabled>本机写作</button>
+          </nav>
+          <div id="cloud-gate">
+            <div class="cloud-intro">
+              <strong>连接私有工作区</strong>
+              <p>把选中的稿件存到 GitHub，换设备继续写。确认发布后，博客才会更新。</p>
+            </div>
+            <label for="cloud-input">GitHub 细粒度令牌</label>
+            <input type="password" id="cloud-input" placeholder="粘贴此设备使用的令牌" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="200">
+            <button type="button" id="cloud-connect" class="gate-open" disabled>连接并打开后台
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+            <p id="cloud-hint" role="status" aria-live="polite"></p>
+            <details class="cloud-help">
+              <summary>第一次使用，如何创建令牌？</summary>
+              <p>在 GitHub 选择 <b>Only select repositories</b>，仅勾选博客编辑专用私仓。授予 <b>Contents → Read and write</b>，保留自动匹配的 Metadata 只读权限。建议 7 天内到期。</p>
+              <a id="new-token" target="_blank" rel="noopener noreferrer">前往 GitHub 创建令牌 ↗</a>
+            </details>
+          </div>
+          <div id="local-gate" hidden>
           <div class="gate-steps">
             <div class="gate-row">
               <span>1</span>
@@ -69,8 +91,9 @@
               </div>
             </div>
           </div>
+          </div>
           <noscript>请启用 JavaScript 后重新打开此页面。</noscript>
-          <footer>验证记录公开，请只粘贴本人生成的校验码。草稿仅保存在当前浏览器，请定期备份。</footer>
+          <footer id="gate-footer">令牌仅在当前页面内存中使用，只发给 GitHub API。刷新或退出即断开。请勿输入密码，勿将令牌发给任何人。</footer>
         </div>
       </div>
     </main>
