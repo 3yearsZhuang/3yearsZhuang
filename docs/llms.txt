@@ -1,5 +1,5 @@
 ﻿# 3yearsZhuang
-> 庄某三岁的个人博客，写开发、算法和日常。
+> 庄某三岁的个人博客，藏点成长的碎片。
 
 ## Key Pages
 - [音乐](https://3yearszhuang.github.io/3yearsZhuang/music/)

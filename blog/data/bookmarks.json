@@ -1,0 +1,109 @@
+[
+  {
+    "id": "design-0",
+    "title": "Iconify",
+    "url": "https://icon-sets.iconify.design",
+    "desc": "海量开源图标集合搜索",
+    "weight": 10,
+    "group": "设计"
+  },
+  {
+    "id": "design-1",
+    "title": "iconfont",
+    "url": "https://www.iconfont.cn",
+    "desc": "阿里巴巴矢量图标库",
+    "weight": 9,
+    "group": "设计"
+  },
+  {
+    "id": "dev-0",
+    "title": "GitHub",
+    "url": "https://github.com",
+    "desc": "全球最大的代码托管平台",
+    "icon": "fa7-brands:github",
+    "weight": 10,
+    "group": "开发"
+  },
+  {
+    "id": "dev-1",
+    "title": "MDN Web Docs",
+    "url": "https://developer.mozilla.org",
+    "desc": "最权威的 Web 技术文档",
+    "weight": 9,
+    "group": "开发"
+  },
+  {
+    "id": "dev-2",
+    "title": "Astro",
+    "url": "https://astro.build",
+    "desc": "内容驱动型网站的 Web 框架",
+    "weight": 8,
+    "group": "开发"
+  },
+  {
+    "id": "dev-3",
+    "title": "Svelte",
+    "url": "https://svelte.dev",
+    "desc": "把组件编译成高效原生 JS 的框架",
+    "weight": 7,
+    "group": "开发"
+  },
+  {
+    "id": "dev-4",
+    "title": "Tailwind CSS",
+    "url": "https://tailwindcss.com",
+    "desc": "一个功能强大且灵活的 CSS 框架",
+    "weight": 6,
+    "group": "开发"
+  },
+  {
+    "id": "opensource-0",
+    "title": "Firefly",
+    "url": "https://github.com/CuteLeaf/Firefly",
+    "desc": "清晰美观的 Astro 个人博客主题模板",
+    "icon": "material-symbols:star-rounded",
+    "weight": 10,
+    "group": "项目"
+  },
+  {
+    "id": "resources-0",
+    "title": "Firefly Docs",
+    "url": "https://docs-firefly.cuteleaf.cn",
+    "desc": "Firefly 主题模板文档",
+    "icon": "material-symbols:menu-book",
+    "weight": 10,
+    "group": "资源"
+  },
+  {
+    "id": "resources-1",
+    "title": "3yearsZhuang",
+    "url": "https://3yearszhuang.github.io/3yearsZhuang/",
+    "desc": "庄某三岁的个人博客，写开发、算法和日常。",
+    "weight": 9,
+    "group": "资源"
+  },
+  {
+    "id": "tools-0",
+    "title": "TinyPNG",
+    "url": "https://tinypng.com",
+    "desc": "在线压缩 PNG / JPEG 图片",
+    "weight": 10,
+    "group": "工具"
+  },
+  {
+    "id": "tools-1",
+    "title": "Squoosh",
+    "url": "https://squoosh.app",
+    "desc": "Google 出品的图片压缩与格式转换",
+    "weight": 9,
+    "group": "工具"
+  },
+  {
+    "id": "tools-2",
+    "title": "Carbon",
+    "url": "https://carbon.now.sh",
+    "desc": "把代码片段生成漂亮的图片",
+    "weight": 8,
+    "group": "工具"
+  }
+]

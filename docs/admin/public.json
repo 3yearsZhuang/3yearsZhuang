@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "release": "c160953b3df1bfb51c0648c6",
+  "release": "797e72743b47349a6d20beb2",
   "catalog": {
     "posts": {
       "label": "文章",
@@ -1438,11 +1438,11 @@
       "path": "dynamic/2026-12-23.md",
       "kind": "dynamic",
       "slug": "2026-12-23",
-      "title": "博客的音乐空间回来了。点开播放器，再切换到文章页，音乐会接着放。",
-      "sha": "4985a576beb14a2b739aaaec7a7bcdd5e58a989b37308d3547575c1b76de3336",
-      "body": "---\npublished: 2026-12-23\n---\n\n博客的音乐空间回来了。点开播放器，再切换到文章页，音乐会接着放。\n",
+      "title": "欢迎来到我的博客！",
+      "sha": "7f83bd82229ecbe28677345f1f7192d784d87af3fcc154796d317a1a8b5ea946",
+      "body": "---\npublished: 2026-12-24\n---\n\n欢迎来到我的博客！\n",
       "deleted": false,
-      "live": "4985a576beb14a2b739aaaec7a7bcdd5e58a989b37308d3547575c1b76de3336",
+      "live": "7f83bd82229ecbe28677345f1f7192d784d87af3fcc154796d317a1a8b5ea946",
       "fixed": false
     },
     {
@@ -1483,10 +1483,10 @@
       "kind": "posts",
       "slug": "hello",
       "title": "你好呀，这里是庄某三岁",
-      "sha": "2922c1264587e5903420c66d4ae1899514b9509c06dd74dc68985b6ce3be34f6",
-      "body": "---\ntitle: 你好呀，这里是庄某三岁\npublished: 2026-12-23\ndescription: 前端、后端、桌面端都写。这里记录我做东西时遇到的问题和找到的答案。\ncategory: 随笔\ntags:\n- 博客\n- TypeScript\n---\n\n平时主要写 **TypeScript**，我最喜欢 TS 了！！（哦，当然不是那个 TS）\n\n前端、后端、桌面端都写，属于是「全干工程师」了～\n\n哪怕是造轮子也好，做点自己喜欢的东西～\n\n## 猫猫今天在哪儿？\n\n有消息的时候，它从思隅的右下角探头。没消息的时候，大概又趴在 Z.Env 的终端上睡着了。\n\n欢迎来 [GitHub](https://github.com/3yearsZhuang) 找我聊天，也欢迎提 Issue 和 PR！✧(≖ ◡ ≖✿)\n",
+      "sha": "d4c28aa262ecbcd35b5728213c4ee0da1fec5ee321f1952df9331700fef43b9d",
+      "body": "---\ntitle: 你好呀，这里是庄某三岁\npublished: 2026-12-23\ndescription: 前端、后端、桌面端都写。这里记录我做东西时遇到的问题和找到的答案。\ncategory: 随笔\ntags:\n- 博客\n- TypeScript\n---\n\n终于是生出来了，希望接下来能用点心维护吧～\n\n欢迎来 [GitHub](https://github.com/3yearsZhuang) 找我聊天，也欢迎提 Issue 和 PR！✧(≖ ◡ ≖✿)\n",
       "deleted": false,
-      "live": "2922c1264587e5903420c66d4ae1899514b9509c06dd74dc68985b6ce3be34f6",
+      "live": "d4c28aa262ecbcd35b5728213c4ee0da1fec5ee321f1952df9331700fef43b9d",
       "fixed": false
     },
     {
@@ -1494,10 +1494,10 @@
       "kind": "announcement",
       "slug": "announcement",
       "title": "公告",
-      "sha": "49820c1d3e47328a1b1523e57e31d7c0c08cec5ebb621a9f66b510a0f2f282fb",
-      "body": "{\n  \"title\": \"音乐空间\",\n  \"content\": \"点开播放器，选一首歌。读文章时，音乐也会继续播放。\",\n  \"text\": \"打开音乐空间\",\n  \"url\": \"/music/\"\n}\n",
+      "sha": "88e9b3719459d64d59d36c3424c2cca751c67dc8572e98bd8a6eac3387a36c7f",
+      "body": "{\n  \"title\": \"音乐空间\",\n  \"content\": \"点开播放器，选一首歌。让文字在旋律中感染你～\",\n  \"text\": \"打开音乐空间\",\n  \"url\": \"/music/\"\n}\n",
       "deleted": false,
-      "live": "49820c1d3e47328a1b1523e57e31d7c0c08cec5ebb621a9f66b510a0f2f282fb",
+      "live": "88e9b3719459d64d59d36c3424c2cca751c67dc8572e98bd8a6eac3387a36c7f",
       "fixed": true
     },
     {
@@ -1549,10 +1549,10 @@
       "kind": "profile",
       "slug": "profile",
       "title": "个人资料",
-      "sha": "a59dbf4e354762e74e724088610dc8ea43fe381d3ce7679a9a3298847cee014c",
-      "body": "{\n  \"name\": \"庄某三岁\",\n  \"bio\": \"与其远望星空，不如让自己也成为其中的一颗星。\",\n  \"github\": \"https://github.com/3yearsZhuang\"\n}\n",
+      "sha": "5830bb7570c5c22a9b8cc14f3d9076e0f771c73f55b49a0cbd08d4ae74dd308d",
+      "body": "{\n  \"name\": \"庄某三岁\",\n  \"bio\": \"与其远望星空，不如让自己也成为其中的一颗星。\",\n  \"github\": \"https://github.com/3yearsZhuang\",\n  \"avatar\": \"/3yearsZhuang/images/acd8830ff52e7e0c801dcd3245bb8c485866d43f42b100e5648d0d759a56258f.webp\"\n}\n",
       "deleted": false,
-      "live": "a59dbf4e354762e74e724088610dc8ea43fe381d3ce7679a9a3298847cee014c",
+      "live": "5830bb7570c5c22a9b8cc14f3d9076e0f771c73f55b49a0cbd08d4ae74dd308d",
       "fixed": true
     },
     {
@@ -1582,12 +1582,14 @@
       "kind": "site",
       "slug": "site",
       "title": "站点信息",
-      "sha": "3067a16bd38bd4feb5ae261076dde30a665afffabdbf184e292309f90dac6e87",
-      "body": "{\n  \"title\": \"3yearsZhuang\",\n  \"subtitle\": \"庄某三岁的博客\",\n  \"description\": \"庄某三岁的个人博客，写开发、算法和日常。\",\n  \"startDate\": \"2026-12-23\"\n}\n",
+      "sha": "526a7485f6c2c17e89053373add4cb3fc3968744bcd09a1fffe90df31bfac317",
+      "body": "{\n  \"title\": \"3yearsZhuang\",\n  \"subtitle\": \"庄某三岁的博客\",\n  \"description\": \"庄某三岁的个人博客，藏点成长的碎片。\",\n  \"startDate\": \"2026-12-24\"\n}\n",
       "deleted": false,
-      "live": "3067a16bd38bd4feb5ae261076dde30a665afffabdbf184e292309f90dac6e87",
+      "live": "526a7485f6c2c17e89053373add4cb3fc3968744bcd09a1fffe90df31bfac317",
       "fixed": true
     }
   ],
-  "images": []
+  "images": [
+    "images/acd8830ff52e7e0c801dcd3245bb8c485866d43f42b100e5648d0d759a56258f.webp"
+  ]
 }
